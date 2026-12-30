@@ -4,6 +4,8 @@
 
 > **Scope, stated plainly:** This is a portfolio / forward-deployed-engineering (FDE) demonstration project built entirely on **synthetic data**. It is **offline decision support only**: it does not connect to any real PLC, SCADA, or BMS, it never executes control actions, and it will not help bypass safety interlocks. Every diagnosis requires human confirmation before anyone touches equipment. There are no paying customers and no production deployment behind this repo — see [Safety & data statement](#safety--data-statement).
 
+**▶ Live demo (synthetic data, runs entirely in your browser): https://zhenhong-sun.github.io/fieldops-Muse/** — the static build in `docs/` is a faithful in-browser port of the backend's deterministic local mode (same BM25 retrieval, safety guardrails, bilingual work orders and 50-case evaluation; rebuild with `python3 scripts/build_static_demo.py`).
+
 ## The customer problem
 
 In smart buildings and small factories, fault triage still depends on whoever happens to be on shift:

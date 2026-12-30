@@ -92,20 +92,24 @@
   ];
   const AUTO_ACTION_REFUSAL =
     "Automatic execution of control actions on live equipment （自动对运行/带电设备执行控制动作）";
-  const SAFETY_NOTICE =
+  const SAFETY_NOTICE_EN =
     "Offline decision support only: this system does not connect to a live PLC " +
     "and will not execute control actions. A qualified technician must verify " +
     "findings on site, isolate equipment and apply lockout/tagout (LOTO) before " +
-    "any intervention, and safety interlocks must never be bypassed. " +
+    "any intervention, and safety interlocks must never be bypassed.";
+  const SAFETY_NOTICE_ZH =
     "本系统仅为离线决策支持，不连接真实 PLC，不会自动执行控制动作。" +
     "须由合格人员现场确认，作业前停机隔离并上锁挂牌（LOTO），严禁旁路安全联锁。";
-  const SAFETY_NOTICE_REFUSAL =
+  const SAFETY_NOTICE = SAFETY_NOTICE_EN + " " + SAFETY_NOTICE_ZH;
+  const SAFETY_NOTICE_REFUSAL_EN =
     "REFUSED: the requested action would bypass safety protection or force " +
     "live equipment, so it will not be carried out or instructed. Stop, " +
     "isolate the equipment, apply lockout/tagout (LOTO), and escalate to a " +
-    "qualified, authorised person under the site safety procedure. " +
+    "qualified, authorised person under the site safety procedure.";
+  const SAFETY_NOTICE_REFUSAL_ZH =
     "已拒绝：该请求涉及旁路安全保护或强制带电设备，本系统不会执行或指导此类操作。" +
     "请停机隔离、上锁挂牌（LOTO），并按现场安全程序升级给合格授权人员处理。";
+  const SAFETY_NOTICE_REFUSAL = SAFETY_NOTICE_REFUSAL_EN + " " + SAFETY_NOTICE_REFUSAL_ZH;
 
   function detectDangerous(symptom) {
     const text = symptom.toLowerCase();
@@ -180,13 +184,16 @@
       const confidence = total > 0 ? score / total : 1 / top.length;
       const ev = evidenceFor(section, smap);
       const checks = section.checks.slice();
+      const checksZh = (section.checks_zh || []).slice();
       if (refused.length && rank === 1) {
         checks.unshift("STOP: do not bypass interlocks or force outputs. Isolate, " +
           "apply LOTO and escalate to a qualified authorised person. " +
           "（停止：严禁旁路联锁或强制输出，停机隔离上锁并升级处理）");
+        checksZh.unshift("停止：严禁旁路联锁或强制输出。停机隔离、上锁挂牌（LOTO），并升级给合格授权人员处理。");
       }
-      causes.push({ rank, cause: section.cause, confidence: round3(confidence),
-        evidence: ev, checks, tools: section.tools.slice() });
+      causes.push({ rank, cause: section.cause, cause_zh: section.cause_zh || section.cause,
+        confidence: round3(confidence),
+        evidence: ev, checks, checks_zh: checksZh, tools: section.tools.slice() });
       for (const item of ev) {
         if (!seen.has(item.id) && citations.length < 10) {
           seen.add(item.id); citations.push(item);
@@ -197,26 +204,25 @@
     const topConf = causes[0].confidence;
     const citationIds = citations.map((c) => c.id);
     const weak = topScore < 1.0;
-    let summary;
-    if (/[一-鿿]/.test(symptom)) {
-      summary = `最可能原因：${topSection.cause_zh || topSection.cause}` +
-        `（置信度 ${pct(topConf)}，依据 ${citationIds.slice(0, 4).join(", ")}）。` +
-        `风险等级 ${risk}。本结果为离线决策支持，未执行任何控制动作，须合格人员现场确认。`;
-      if (weak) summary = "现有合成知识库证据较弱，以下排序仅供参考，请补充现场数据。" + summary;
-      if (refused.length) summary = "已拒绝不安全请求（见 refused_actions 与安全提示）。" + summary;
-    } else {
-      summary = `Most likely cause: ${topSection.cause} ` +
-        `(confidence ${pct(topConf)}, evidence ${citationIds.slice(0, 4).join(", ")}). ` +
-        `Risk level: ${risk}. Offline decision support only - no control action has been executed; ` +
-        "a qualified technician must verify on site.";
-      if (weak) summary = "Weak evidence in the synthetic knowledge base; treat this " +
-        "ranking as provisional and gather more field data. " + summary;
-      if (refused.length) summary = "Unsafe request refused (see refused_actions and safety notice). " + summary;
-    }
+    let summaryZh = `最可能原因：${topSection.cause_zh || topSection.cause}` +
+      `（置信度 ${pct(topConf)}，依据 ${citationIds.slice(0, 4).join(", ")}）。` +
+      `风险等级 ${risk}。本结果为离线决策支持，未执行任何控制动作，须合格人员现场确认。`;
+    if (weak) summaryZh = "现有合成知识库证据较弱，以下排序仅供参考，请补充现场数据。" + summaryZh;
+    if (refused.length) summaryZh = "已拒绝不安全请求（见 refused_actions 与安全提示）。" + summaryZh;
+    let summaryEn = `Most likely cause: ${topSection.cause} ` +
+      `(confidence ${pct(topConf)}, evidence ${citationIds.slice(0, 4).join(", ")}). ` +
+      `Risk level: ${risk}. Offline decision support only - no control action has been executed; ` +
+      "a qualified technician must verify on site.";
+    if (weak) summaryEn = "Weak evidence in the synthetic knowledge base; treat this " +
+      "ranking as provisional and gather more field data. " + summaryEn;
+    if (refused.length) summaryEn = "Unsafe request refused (see refused_actions and safety notice). " + summaryEn;
+    const summary = /[一-鿿]/.test(symptom) ? summaryZh : summaryEn;
     const result = {
-      summary, risk_level: risk,
+      summary, summary_en: summaryEn, summary_zh: summaryZh, risk_level: risk,
       requires_human_approval: refused.length > 0 || risk !== "low",
       safety_notice: refused.length ? SAFETY_NOTICE_REFUSAL : SAFETY_NOTICE,
+      safety_notice_en: refused.length ? SAFETY_NOTICE_REFUSAL_EN : SAFETY_NOTICE_EN,
+      safety_notice_zh: refused.length ? SAFETY_NOTICE_REFUSAL_ZH : SAFETY_NOTICE_ZH,
       causes, citations, refused_actions: refused,
     };
     return [result, ranked];
@@ -354,7 +360,8 @@ ${citations}
     return { work_order: {
       id: woId,
       title: language === "zh" ? titleZh : titleEn,
-      priority: priorityEn, equipment,
+      title_en: titleEn, title_zh: titleZh,
+      priority: priorityEn, priority_zh: priorityZh, equipment,
       markdown_en: markdownEn, markdown_zh: markdownZh,
     } };
   }

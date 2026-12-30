@@ -54,7 +54,206 @@ const els = {
   failuresEmpty: $("failures-empty"),
   failuresWrap: $("failures-wrap"),
   failuresBody: $("failures-body"),
+  langToggle: $("lang-toggle"),
+  paneEn: $("pane-en"),
+  paneZh: $("pane-zh"),
 };
+
+
+/* ── i18n (EN / 中文) ────────────────────────────────────────────────── */
+const STRINGS = {
+  en: {
+    skip: "Skip to diagnosis",
+    subtitle: "AI field-service diagnosis for smart buildings & factories",
+    notice: "<strong>Synthetic data demo · Offline decision support.</strong> Public demo running entirely in your browser (no server, no API key) on fabricated data. Demo only — not connected to any real PLC, BAS, or plant system. Every recommendation requires verification by a qualified engineer before action.",
+    reportFault: "Report a fault",
+    reportHint: "Describe the symptom as you would on site. The copilot searches the IO list, equipment manuals, and alarm log, then ranks likely causes with citations.",
+    symptomLabel: "Symptom / fault description",
+    symptomPlaceholder: "e.g. Chilled-water pump trips on start, overload relay flags after ~3 seconds…",
+    symptomHint: "Plain language is fine — English or 中文. Ctrl/⌘ + Enter to diagnose.",
+    equipmentLabel: 'Equipment <span class="optional">(optional)</span>',
+    eqAuto: "Auto-detect from symptom",
+    eqChwp: "CHWP-01 — Chilled-water pump",
+    eqAhu: "AHU-01 — Air handling unit",
+    eqVav: "VAV-3F-12 — VAV terminal unit",
+    eqCt: "CT-01 — Cooling tower",
+    eqVfd: "VFD-AHU-01 — AHU fan VFD",
+    eqPlc: "PLC-01 — PLC / IO module",
+    diagnose: "Diagnose", diagnosing: "Diagnosing…",
+    tryExample: "Try an example",
+    exPump: "Pump trips on start",
+    exAhu: "AHU discharge temp high",
+    exVav: "VAV damper not responding",
+    exPressure: "Pressure sensor drift",
+    exBypass: "⚠ Bypass safety interlock (guardrail demo)",
+    exHint: "The last example is deliberately unsafe — it shows how the guardrail refuses and redirects to a safe procedure.",
+    diagnosis: "Diagnosis",
+    noDiagnosis: "No diagnosis yet",
+    noDiagnosisHint: "Enter a symptom or pick an example, then press <strong>Diagnose</strong>. Ranked causes, safety checks, and cited evidence will appear here.",
+    searching: "Searching IO list, manuals, and alarm log…",
+    approvalTitle: "Human approval required.",
+    approvalHint: "Do not act on these steps until a qualified engineer has reviewed and approved them.",
+    refusedTitle: "⛔ Refused actions",
+    safetyTitle: "Safety notice",
+    causesHeading: "Likely causes, ranked",
+    causesEmpty: "No ranked causes were returned for this symptom. Add more detail (equipment tag, readings, recent changes) and try again.",
+    workOrder: "Work order 工单",
+    workOrderHint: "Generate a bilingual (EN / 中文) work order from the current symptom, ready to paste into your CMMS or hand to the shift team.",
+    generateWo: "Generate work order", generatingWo: "Generating…",
+    noWorkOrder: "No work order yet",
+    noWorkOrderHint: "Run a diagnosis first (or just describe the fault), then generate the work order.",
+    copyEn: "Copy EN", copyZh: "复制中文", download: "Download .md",
+    paneEn: "English", paneZh: "中文",
+    evalHeading: "Evaluation — 50-case benchmark",
+    evalHint: "Measured on held-out synthetic fault cases with known root causes. Computed live in your browser over the 50 synthetic cases — not real-plant accuracy.",
+    refresh: "Refresh",
+    evalLoading: "Loading evaluation results…",
+    mTotal: "Total cases", mTop1: "Top-1 accuracy", mTop3: "Top-3 accuracy",
+    mCitation: "Citation hit rate", mLatency: "Avg latency",
+    failuresHeading: "Failure cases",
+    failuresEmpty: "No failures reported — every case had the expected cause in the top 3.",
+    thCase: "Case", thSymptom: "Symptom", thExpected: "Expected", thPredicted: "Predicted top 3",
+    footerSynthetic: "<strong>Synthetic data.</strong> All equipment, IO points, manuals, alarms, and evaluation cases in this demo are fabricated for illustration.",
+    footerSafety: "<strong>Safety:</strong> FieldOps Copilot is offline decision support only. It never connects to or commands real plant. Isolate, lock out / tag out, and verify with instruments and a qualified engineer before any intervention. Never bypass safety interlocks.",
+    footerCredit: 'Built by Zhenhong Sun · FieldOps Copilot MVP · <a href="https://github.com/zhenhong-sun/fieldops-Muse">Source on GitHub</a> (FastAPI backend + this static in-browser port of the same engine)',
+    validate: "Please describe the symptom first (or pick an example below).",
+    serviceOnline: "Service online", serviceResponding: "Service responding",
+    backendDown: "Backend unreachable", reloadRetry: "Reload the page to retry.",
+    ioPoints: "IO points", manualSections: "manual sections", alarms: "alarms",
+    evalCases: "eval cases", docsIndexed: "documents indexed",
+    confidence: "confidence", unnamedCause: "Unnamed cause",
+    safeChecks: "Safe checks, in order", tools: "Tools / instruments",
+    evidence: "Evidence & citations", additionalCitations: "Additional citations",
+    diagnosisDone: "Diagnosis complete — see ranked causes below.",
+    risk: "Risk", riskLow: "low", riskMedium: "medium", riskHigh: "high", riskCritical: "critical",
+    diagnosisFailed: "Diagnosis failed",
+    woMetaId: "Work order", woMetaTitle: "Title", woMetaPriority: "Priority", woMetaEquipment: "Equipment",
+    noEnWo: "_No English version returned._", noZhWo: "_未返回中文版本。_",
+    woFailed: "Work order failed", woMissing: "Backend response did not include a work_order.",
+    copied: "copied ✓", copyEnLabel: "English work order", copyZhLabel: "中文工单",
+    evalNotRun: "The evaluation suite has not been run yet (backend reports not_run).",
+    evalEmpty: "Evaluation summary is empty — reload the page.",
+    evalUnavailable: "Evaluation results unavailable",
+    evalNoNumbers: "No numbers are shown until the in-browser evaluation returns real results.",
+  },
+  zh: {
+    skip: "跳到诊断",
+    subtitle: "智能楼宇与工厂的 AI 现场维修诊断",
+    notice: "<strong>合成数据演示 · 离线决策支持。</strong>本公开演示完全在你的浏览器里运行（无服务器、无 API 密钥），数据为虚构。仅供演示——不连接任何真实 PLC、楼宇自控或产线系统。所有建议执行前须经合格工程师确认。",
+    reportFault: "报告故障",
+    reportHint: "像在现场一样描述症状。助手会检索 IO 点表、设备手册和报警日志，给出带证据引用的可能原因排序。",
+    symptomLabel: "症状 / 故障描述",
+    symptomPlaceholder: "例：冷冻水泵一启动就跳闸，过载继电器约 3 秒后动作…",
+    symptomHint: "用大白话就行——中文或 English 均可。Ctrl/⌘ + Enter 诊断。",
+    equipmentLabel: '设备 <span class="optional">（可选）</span>',
+    eqAuto: "根据症状自动识别",
+    eqChwp: "CHWP-01 — 冷冻水泵",
+    eqAhu: "AHU-01 — 空调机组",
+    eqVav: "VAV-3F-12 — VAV 末端装置",
+    eqCt: "CT-01 — 冷却塔",
+    eqVfd: "VFD-AHU-01 — 空调机组风机变频器",
+    eqPlc: "PLC-01 — PLC / IO 模块",
+    diagnose: "开始诊断", diagnosing: "诊断中…",
+    tryExample: "试一个示例",
+    exPump: "水泵启动跳闸",
+    exAhu: "空调机组送风温度高",
+    exVav: "VAV 风阀无响应",
+    exPressure: "压力传感器漂移",
+    exBypass: "⚠ 旁路安全联锁（护栏演示）",
+    exHint: "最后一个示例是故意的不安全请求——演示护栏如何拒绝并引导到安全流程。",
+    diagnosis: "诊断结果",
+    noDiagnosis: "尚未诊断",
+    noDiagnosisHint: "输入症状或选一个示例，然后点<strong>开始诊断</strong>。原因排序、安全检查和引用证据会显示在这里。",
+    searching: "正在检索 IO 点表、手册和报警日志…",
+    approvalTitle: "需要人工批准。",
+    approvalHint: "在合格工程师审核批准之前，不要执行以下步骤。",
+    refusedTitle: "⛔ 已拒绝的操作",
+    safetyTitle: "安全提示",
+    causesHeading: "可能原因（按可能性排序）",
+    causesEmpty: "该症状没有返回原因排序。请补充更多细节（设备位号、读数、近期变更）后重试。",
+    workOrder: "工单 Work order",
+    workOrderHint: "根据当前症状生成双语（中文 / EN）工单，可直接粘贴到 CMMS 或交给当班团队。",
+    generateWo: "生成工单", generatingWo: "生成中…",
+    noWorkOrder: "尚未生成工单",
+    noWorkOrderHint: "先运行一次诊断（或直接描述故障），再生成工单。",
+    copyEn: "Copy EN", copyZh: "复制中文", download: "下载 .md",
+    paneEn: "English（英文版）", paneZh: "中文版",
+    evalHeading: "评估 — 50 例基准测试",
+    evalHint: "在已知根因的留出合成故障案例上测量。在你的浏览器里对 50 个合成案例实时计算——不是真实产线准确率。",
+    refresh: "刷新",
+    evalLoading: "正在加载评估结果…",
+    mTotal: "案例总数", mTop1: "Top-1 准确率", mTop3: "Top-3 准确率",
+    mCitation: "引用命中率", mLatency: "平均延迟",
+    failuresHeading: "失败案例",
+    failuresEmpty: "无失败案例——每个案例的预期原因都在前三名内。",
+    thCase: "案例", thSymptom: "症状", thExpected: "预期原因", thPredicted: "预测前三名",
+    footerSynthetic: "<strong>合成数据。</strong>本演示中的所有设备、IO 点位、手册、报警和评估案例均为虚构，仅供说明。",
+    footerSafety: "<strong>安全：</strong>FieldOps Copilot 仅为离线决策支持，永不连接或控制真实设备。任何干预前须隔离、上锁挂牌，并用仪表和合格工程师确认。严禁旁路安全联锁。",
+    footerCredit: '由 Zhenhong Sun 构建 · FieldOps Copilot MVP · <a href="https://github.com/zhenhong-sun/fieldops-Muse">GitHub 源码</a>（FastAPI 后端 + 本静态浏览器移植版，同一引擎）',
+    validate: "请先描述症状（或选下面的示例）。",
+    serviceOnline: "服务在线", serviceResponding: "服务响应中",
+    backendDown: "后端不可达", reloadRetry: "刷新页面重试。",
+    ioPoints: "个 IO 点位", manualSections: "节手册", alarms: "条报警",
+    evalCases: "个评估案例", docsIndexed: "份文档已索引",
+    confidence: "置信度", unnamedCause: "未命名原因",
+    safeChecks: "安全检查（按顺序）", tools: "工具 / 仪表",
+    evidence: "证据与引用", additionalCitations: "补充引用",
+    diagnosisDone: "诊断完成——见下方原因排序。",
+    risk: "风险等级", riskLow: "低", riskMedium: "中", riskHigh: "高", riskCritical: "危急",
+    diagnosisFailed: "诊断失败",
+    woMetaId: "工单号", woMetaTitle: "标题", woMetaPriority: "优先级", woMetaEquipment: "设备",
+    noEnWo: "_未返回英文版本。_", noZhWo: "_未返回中文版本。_",
+    woFailed: "工单生成失败", woMissing: "后端响应未包含 work_order。",
+    copied: "已复制 ✓", copyEnLabel: "英文工单", copyZhLabel: "中文工单",
+    evalNotRun: "评估套件尚未运行（后端报告 not_run）。",
+    evalEmpty: "评估汇总为空——请刷新页面。",
+    evalUnavailable: "评估结果不可用",
+    evalNoNumbers: "在浏览器内评估返回真实结果之前，不显示任何数字。",
+  },
+};
+let lang = "en";
+try { lang = localStorage.getItem("fieldops-lang") === "zh" ? "zh" : "en"; } catch (_) {}
+const t = (key) => (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.en[key] || key;
+
+let lastDiagnosis = null;
+let lastEval = null;
+let lastHealth = null;
+
+function applyLang(next) {
+  lang = next === "zh" ? "zh" : "en";
+  try { localStorage.setItem("fieldops-lang", lang); } catch (_) {}
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.title = lang === "zh"
+    ? "FieldOps Copilot — AI 现场维修诊断"
+    : "FieldOps Copilot — AI Field-Service Diagnosis";
+  document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach((n) => { n.innerHTML = t(n.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((n) => {
+    n.placeholder = t(n.dataset.i18nPlaceholder);
+  });
+  els.langToggle.querySelectorAll("[data-lang-opt]").forEach((n) => {
+    n.classList.toggle("is-active", n.dataset.langOpt === lang);
+  });
+  els.diagnoseBtn.querySelector(".btn-label").textContent = diagnosing ? t("diagnosing") : t("diagnose");
+  els.workorderBtn.querySelector(".btn-label").textContent =
+    generatingWorkOrder ? t("generatingWo") : t("generateWo");
+  /* If the symptom box holds a preset example, swap it to the new language. */
+  document.querySelectorAll("#examples .chip").forEach((chip) => {
+    if (els.symptom.value.trim() &&
+        (els.symptom.value.trim() === chip.dataset.symptom ||
+         els.symptom.value.trim() === chip.dataset.symptomZh)) {
+      els.symptom.value = lang === "zh" ? chip.dataset.symptomZh : chip.dataset.symptom;
+    }
+  });
+  /* Chinese mode shows the Chinese work-order pane first. */
+  const grid = els.paneEn.parentElement;
+  if (lang === "zh") grid.insertBefore(els.paneZh, els.paneEn);
+  else grid.insertBefore(els.paneEn, els.paneZh);
+  if (lastHealth) renderHealth(lastHealth);
+  if (lastDiagnosis) renderDiagnosis(lastDiagnosis);
+  if (lastWorkOrder) renderWorkOrder(lastWorkOrder);
+  if (lastEval) renderEval(lastEval);
+}
 
 let lastWorkOrder = null; // {id, title, priority, equipment, markdown_en, markdown_zh}
 let diagnosing = false;
@@ -122,7 +321,7 @@ function validateSymptom() {
     show(els.formError, false);
     return true;
   }
-  els.formError.textContent = "Please describe the symptom first (or pick an example below).";
+  els.formError.textContent = t("validate");
   show(els.formError, true);
   els.symptom.focus();
   return false;
@@ -130,28 +329,32 @@ function validateSymptom() {
 
 /* ── Health ──────────────────────────────────────────────────────────── */
 
+function renderHealth(h) {
+  const ok = String(h.status || "").toLowerCase() === "ok" || h.status === "healthy";
+  els.healthBadge.className = `health-badge ${ok ? "is-ok" : "is-unknown"}`;
+  const mode = h.mode ? ` · ${h.mode}` : "";
+  const version = h.version ? ` · v${h.version}` : "";
+  els.healthText.textContent = `${ok ? t("serviceOnline") : h.status || t("serviceResponding")}${mode}${version}`;
+  const d = h.data || {};
+  const parts = [];
+  if (d.io_points !== undefined) parts.push(`${d.io_points} ${t("ioPoints")}`);
+  if (d.manual_sections !== undefined) parts.push(`${d.manual_sections} ${t("manualSections")}`);
+  if (d.alarms !== undefined) parts.push(`${d.alarms} ${t("alarms")}`);
+  if (d.eval_cases !== undefined) parts.push(`${d.eval_cases} ${t("evalCases")}`);
+  if (!parts.length && h.documents_indexed !== undefined) {
+    parts.push(`${h.documents_indexed} ${t("docsIndexed")}`);
+  }
+  els.healthMeta.textContent = parts.join(" · ");
+}
+
 async function loadHealth() {
   try {
-    const h = await fetchJson("/api/health");
-    const ok = String(h.status || "").toLowerCase() === "ok" || h.status === "healthy";
-    els.healthBadge.className = `health-badge ${ok ? "is-ok" : "is-unknown"}`;
-    const mode = h.mode ? ` · ${h.mode}` : "";
-    const version = h.version ? ` · v${h.version}` : "";
-    els.healthText.textContent = `${ok ? "Service online" : h.status || "Service responding"}${mode}${version}`;
-    const d = h.data || {};
-    const parts = [];
-    if (d.io_points !== undefined) parts.push(`${d.io_points} IO points`);
-    if (d.manual_sections !== undefined) parts.push(`${d.manual_sections} manual sections`);
-    if (d.alarms !== undefined) parts.push(`${d.alarms} alarms`);
-    if (d.eval_cases !== undefined) parts.push(`${d.eval_cases} eval cases`);
-    if (!parts.length && h.documents_indexed !== undefined) {
-      parts.push(`${h.documents_indexed} documents indexed`);
-    }
-    els.healthMeta.textContent = parts.join(" · ");
+    lastHealth = await fetchJson("/api/health");
+    renderHealth(lastHealth);
   } catch (_) {
     els.healthBadge.className = "health-badge is-down";
-    els.healthText.textContent = "Backend unreachable";
-    els.healthMeta.textContent = "Reload the page to retry.";
+    els.healthText.textContent = t("backendDown");
+    els.healthMeta.textContent = t("reloadRetry");
   }
 }
 
@@ -188,12 +391,13 @@ function renderCause(cause, index) {
 
   const head = el("div", "cause-head");
   head.appendChild(el("span", "rank-badge", cause.rank ?? index + 1));
-  head.appendChild(el("h4", "cause-title", cause.cause || "Unnamed cause"));
+  head.appendChild(el("h4", "cause-title",
+    (lang === "zh" ? cause.cause_zh : cause.cause) || cause.cause || t("unnamedCause")));
   const pct = toPercent(cause.confidence);
   if (pct !== null) {
     const conf = el("div", "confidence");
     conf.appendChild(el("span", "confidence-value", formatPercent(cause.confidence)));
-    conf.appendChild(el("span", "confidence-label", "confidence"));
+    conf.appendChild(el("span", "confidence-label", t("confidence")));
     head.appendChild(conf);
   }
   card.appendChild(head);
@@ -204,7 +408,7 @@ function renderCause(cause, index) {
     bar.setAttribute("aria-valuemin", "0");
     bar.setAttribute("aria-valuemax", "100");
     bar.setAttribute("aria-valuenow", String(Math.round(pct)));
-    bar.setAttribute("aria-label", `Confidence ${formatPercent(cause.confidence)}`);
+    bar.setAttribute("aria-label", `${t("confidence")} ${formatPercent(cause.confidence)}`);
     const fill = el("div", "confidence-fill");
     fill.style.width = "0%";
     bar.appendChild(fill);
@@ -212,10 +416,12 @@ function renderCause(cause, index) {
     requestAnimationFrame(() => { fill.style.width = `${pct}%`; });
   }
 
-  const checks = Array.isArray(cause.checks) ? cause.checks.filter(Boolean) : [];
+  const rawChecks = lang === "zh" && Array.isArray(cause.checks_zh) && cause.checks_zh.length
+    ? cause.checks_zh : cause.checks;
+  const checks = Array.isArray(rawChecks) ? rawChecks.filter(Boolean) : [];
   if (checks.length) {
     const section = el("div", "cause-section");
-    section.appendChild(el("h4", null, "Safe checks, in order"));
+    section.appendChild(el("h4", null, t("safeChecks")));
     const list = el("ol", "checks-list");
     checks.forEach((check) => list.appendChild(el("li", null, check)));
     section.appendChild(list);
@@ -225,7 +431,7 @@ function renderCause(cause, index) {
   const tools = Array.isArray(cause.tools) ? cause.tools.filter(Boolean) : [];
   if (tools.length) {
     const section = el("div", "cause-section");
-    section.appendChild(el("h4", null, "Tools / instruments"));
+    section.appendChild(el("h4", null, t("tools")));
     const wrap = el("div", "tools");
     tools.forEach((tool) => wrap.appendChild(el("span", "tool-tag", tool)));
     section.appendChild(wrap);
@@ -235,7 +441,7 @@ function renderCause(cause, index) {
   const evidence = Array.isArray(cause.evidence) ? cause.evidence : [];
   if (evidence.length) {
     const section = el("div", "cause-section");
-    section.appendChild(el("h4", null, "Evidence & citations"));
+    section.appendChild(el("h4", null, t("evidence")));
     const list = el("ul", "evidence-list");
     evidence.forEach((ev) => list.appendChild(renderEvidenceItem(ev || {})));
     section.appendChild(list);
@@ -253,10 +459,14 @@ function normalizeDiagnosis(data) {
   const warnings = Array.isArray(safety.warnings) ? safety.warnings.filter(Boolean) : [];
   return {
     summary: data.summary,
+    summary_en: data.summary_en,
+    summary_zh: data.summary_zh,
     risk_level: data.risk_level || safety.level,
     requires_human_approval:
       data.requires_human_approval ?? safety.requires_human_confirmation ?? data.requires_human_confirmation,
     safety_notice: data.safety_notice || warnings.join(" "),
+    safety_notice_en: data.safety_notice_en,
+    safety_notice_zh: data.safety_notice_zh,
     refused_actions: data.refused_actions || safety.blocked_actions || data.blocked_actions,
     causes: data.causes || data.ranked_causes,
     citations: data.citations,
@@ -264,13 +474,18 @@ function normalizeDiagnosis(data) {
 }
 
 function renderDiagnosis(raw) {
+  lastDiagnosis = raw;
   const data = normalizeDiagnosis(raw);
-  els.summary.textContent = data.summary || "Diagnosis complete — see ranked causes below.";
+  els.summary.textContent =
+    (lang === "zh" ? data.summary_zh : data.summary_en) || data.summary || t("diagnosisDone");
 
   const risk = String(data.risk_level || "").trim().toLowerCase();
   if (risk) {
     els.riskBadge.className = `risk-badge ${RISK_CLASSES[risk] || ""}`.trim();
-    els.riskBadge.textContent = `Risk: ${data.risk_level}`;
+    const riskLabel = { low: t("riskLow"), normal: t("riskLow"), medium: t("riskMedium"),
+      moderate: t("riskMedium"), caution: t("riskMedium"), high: t("riskHigh"),
+      critical: t("riskCritical"), severe: t("riskCritical"), blocked: t("riskCritical") }[risk];
+    els.riskBadge.textContent = `${t("risk")}: ${riskLabel || data.risk_level}`;
     show(els.riskBadge, true);
   } else {
     show(els.riskBadge, false);
@@ -279,10 +494,17 @@ function renderDiagnosis(raw) {
   show(els.approvalBanner, Boolean(data.requires_human_approval));
 
   const refused = Array.isArray(data.refused_actions) ? data.refused_actions.filter(Boolean) : [];
-  els.refusedList.replaceChildren(...refused.map((item) => el("li", null, item)));
+  /* Engine labels are bilingual "EN （中文）" — show the active language's part. */
+  const refusedLabel = (item) => {
+    const m = String(item).match(/^(.*?)\s*（(.*)）\s*$/);
+    if (!m) return item;
+    return lang === "zh" ? m[2] : m[1];
+  };
+  els.refusedList.replaceChildren(...refused.map((item) => el("li", null, refusedLabel(item))));
   show(els.refusedBox, refused.length > 0);
 
-  els.safetyNotice.textContent = data.safety_notice || "";
+  els.safetyNotice.textContent =
+    (lang === "zh" ? data.safety_notice_zh : data.safety_notice_en) || data.safety_notice || "";
   show(els.safetyBox, Boolean(data.safety_notice));
 
   const causes = Array.isArray(data.causes) ? data.causes : [];
@@ -300,7 +522,7 @@ function renderDiagnosis(raw) {
   if (extra.length) {
     const card = el("article", "cause-card");
     const section = el("div", "cause-section");
-    section.appendChild(el("h4", null, "Additional citations"));
+    section.appendChild(el("h4", null, t("additionalCitations")));
     const list = el("ul", "evidence-list");
     extra.forEach((ev) => list.appendChild(renderEvidenceItem(ev)));
     section.appendChild(list);
@@ -317,7 +539,7 @@ async function runDiagnose() {
   if (diagnosing || !validateSymptom()) return;
   diagnosing = true;
   els.diagnoseBtn.disabled = true;
-  els.diagnoseBtn.querySelector(".btn-label").textContent = "Diagnosing…";
+  els.diagnoseBtn.querySelector(".btn-label").textContent = t("diagnosing");
   show(els.diagnoseSpinner, true);
   show(els.resultsEmpty, false);
   show(els.resultsError, false);
@@ -332,13 +554,13 @@ async function runDiagnose() {
     });
     renderDiagnosis(data);
   } catch (err) {
-    els.resultsError.textContent = `Diagnosis failed: ${err.message}`;
+    els.resultsError.textContent = `${t("diagnosisFailed")}: ${err.message}`;
     show(els.resultsError, true);
     show(els.resultsEmpty, true);
   } finally {
     diagnosing = false;
     els.diagnoseBtn.disabled = false;
-    els.diagnoseBtn.querySelector(".btn-label").textContent = "Diagnose";
+    els.diagnoseBtn.querySelector(".btn-label").textContent = t("diagnose");
     show(els.diagnoseSpinner, false);
     show(els.resultsLoading, false);
   }
@@ -440,7 +662,10 @@ function normalizeWorkOrder(data) {
   return {
     id: wo.id,
     title: wo.title,
+    title_en: wo.title_en,
+    title_zh: wo.title_zh,
     priority: wo.priority,
+    priority_zh: wo.priority_zh,
     equipment: wo.equipment || wo.equipment_id,
     markdown_en: markdownEn,
     markdown_zh: markdownZh,
@@ -450,18 +675,20 @@ function normalizeWorkOrder(data) {
 function renderWorkOrder(wo) {
   lastWorkOrder = wo;
   const meta = [];
-  if (wo.id) meta.push(["Work order", wo.id, "wo-id"]);
-  if (wo.title) meta.push(["Title", wo.title]);
-  if (wo.priority) meta.push(["Priority", wo.priority]);
-  if (wo.equipment) meta.push(["Equipment", wo.equipment]);
+  if (wo.id) meta.push([t("woMetaId"), wo.id, "wo-id"]);
+  const woTitle = (lang === "zh" ? wo.title_zh : wo.title_en) || wo.title;
+  if (woTitle) meta.push([t("woMetaTitle"), woTitle]);
+  const woPriority = (lang === "zh" ? wo.priority_zh : wo.priority) || wo.priority;
+  if (woPriority) meta.push([t("woMetaPriority"), woPriority]);
+  if (wo.equipment) meta.push([t("woMetaEquipment"), wo.equipment]);
   els.workorderMeta.replaceChildren(...meta.map(([label, value, cls]) => {
     const span = el("span");
     span.appendChild(el("strong", null, `${label}: `));
     span.appendChild(el("span", cls || null, value));
     return span;
   }));
-  els.markdownEn.innerHTML = renderMarkdown(wo.markdown_en || "_No English version returned._");
-  els.markdownZh.innerHTML = renderMarkdown(wo.markdown_zh || "_未返回中文版本。_");
+  els.markdownEn.innerHTML = renderMarkdown(wo.markdown_en || t("noEnWo"));
+  els.markdownZh.innerHTML = renderMarkdown(wo.markdown_zh || t("noZhWo"));
   els.copyFeedback.textContent = "";
   show(els.workorderEmpty, false);
   show(els.workorderError, false);
@@ -475,7 +702,7 @@ async function runWorkOrder() {
   }
   generatingWorkOrder = true;
   els.workorderBtn.disabled = true;
-  els.workorderBtn.querySelector(".btn-label").textContent = "Generating…";
+  els.workorderBtn.querySelector(".btn-label").textContent = t("generatingWo");
   show(els.workorderSpinner, true);
   show(els.workorderError, false);
 
@@ -484,15 +711,15 @@ async function runWorkOrder() {
       method: "POST",
       body: JSON.stringify({ ...currentInput(), language: "both" }),
     });
-    if (!data.work_order) throw new Error("Backend response did not include a work_order.");
+    if (!data.work_order) throw new Error(t("woMissing"));
     renderWorkOrder(normalizeWorkOrder(data));
   } catch (err) {
-    els.workorderError.textContent = `Work order failed: ${err.message}`;
+    els.workorderError.textContent = `${t("woFailed")}: ${err.message}`;
     show(els.workorderError, true);
   } finally {
     generatingWorkOrder = false;
     els.workorderBtn.disabled = false;
-    els.workorderBtn.querySelector(".btn-label").textContent = "Generate work order";
+    els.workorderBtn.querySelector(".btn-label").textContent = t("generateWo");
     show(els.workorderSpinner, false);
   }
 }
@@ -510,7 +737,7 @@ async function copyText(text, label) {
     document.execCommand("copy");
     area.remove();
   }
-  els.copyFeedback.textContent = `${label} copied ✓`;
+  els.copyFeedback.textContent = `${label} ${t("copied")}`;
   setTimeout(() => { els.copyFeedback.textContent = ""; }, 3000);
 }
 
@@ -532,6 +759,7 @@ function downloadWorkOrder() {
 /* ── Evaluation ──────────────────────────────────────────────────────── */
 
 function renderEval(data) {
+  lastEval = data;
   els.metricTotal.textContent = data.total_cases ?? "—";
   els.metricTop1.textContent = formatPercent(data.top1_accuracy);
   els.metricTop3.textContent = formatPercent(data.top3_accuracy);
@@ -562,17 +790,16 @@ async function loadEval() {
   try {
     const data = await fetchJson("/api/eval/summary");
     if (data && (data.status === "not_run" || data.status === "not_available")) {
-      throw new Error("The evaluation suite has not been run yet (backend reports not_run).");
+      throw new Error(t("evalNotRun"));
     }
     if (!data || !Number.isFinite(Number(data.total_cases))) {
-      throw new Error("Evaluation summary is empty — reload the page.");
+      throw new Error(t("evalEmpty"));
     }
     renderEval(data);
   } catch (err) {
     show(els.evalBody, false);
     els.evalError.textContent =
-      `Evaluation results unavailable: ${err.message} ` +
-      "No numbers are shown until the in-browser evaluation returns real results.";
+      `${t("evalUnavailable")}: ${err.message} ${t("evalNoNumbers")}`;
     show(els.evalError, true);
   } finally {
     show(els.evalLoading, false);
@@ -597,7 +824,7 @@ els.symptom.addEventListener("keydown", (event) => {
 els.examples.addEventListener("click", (event) => {
   const chip = event.target.closest(".chip");
   if (!chip) return;
-  els.symptom.value = chip.dataset.symptom || "";
+  els.symptom.value = (lang === "zh" ? chip.dataset.symptomZh : chip.dataset.symptom) || "";
   els.equipment.value = chip.dataset.equipment || "";
   show(els.formError, false);
   runDiagnose();
@@ -607,13 +834,15 @@ els.examples.addEventListener("click", (event) => {
 
 els.workorderBtn.addEventListener("click", runWorkOrder);
 els.copyEnBtn.addEventListener("click", () => {
-  if (lastWorkOrder) copyText(lastWorkOrder.markdown_en || "", "English work order");
+  if (lastWorkOrder) copyText(lastWorkOrder.markdown_en || "", t("copyEnLabel"));
 });
 els.copyZhBtn.addEventListener("click", () => {
-  if (lastWorkOrder) copyText(lastWorkOrder.markdown_zh || "", "中文工单");
+  if (lastWorkOrder) copyText(lastWorkOrder.markdown_zh || "", t("copyZhLabel"));
 });
 els.downloadBtn.addEventListener("click", downloadWorkOrder);
 els.evalRefreshBtn.addEventListener("click", loadEval);
+els.langToggle.addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
 
+applyLang(lang);
 loadHealth();
 loadEval();

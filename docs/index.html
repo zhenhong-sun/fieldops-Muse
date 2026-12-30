@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#diagnose-heading">Skip to diagnosis</a>
+  <a class="skip-link" href="#diagnose-heading" data-i18n="skip">Skip to diagnosis</a>
 
   <header class="site-header">
     <div class="header-inner">
@@ -23,9 +23,13 @@
         </span>
         <div>
           <h1>FieldOps Copilot</h1>
-          <p class="subtitle">AI field-service diagnosis for smart buildings &amp; factories</p>
+          <p class="subtitle" data-i18n="subtitle">AI field-service diagnosis for smart buildings &amp; factories</p>
         </div>
       </div>
+      <div class="header-actions">
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language / 切换语言">
+        <span data-lang-opt="en">EN</span><span class="lang-sep">/</span><span data-lang-opt="zh">中文</span>
+      </button>
       <div class="health" id="health" aria-live="polite">
         <span class="health-badge is-unknown" id="health-badge">
           <span class="health-dot" aria-hidden="true"></span>
@@ -33,39 +37,33 @@
         </span>
         <span class="health-meta" id="health-meta"></span>
       </div>
+      </div>
     </div>
-    <p class="notice-bar">
-      <strong>Synthetic data demo · Offline decision support.</strong>
-      Public demo running entirely in your browser (no server, no API key) on fabricated data. Demo only — not connected to any real PLC, BAS, or plant system. Every recommendation
-      requires verification by a qualified engineer before action.
-    </p>
+    <p class="notice-bar" data-i18n-html="notice"></p>
   </header>
 
   <main class="layout">
     <!-- ── Input column ─────────────────────────────────────────────── -->
     <section class="panel input-panel" aria-labelledby="diagnose-heading">
-      <h2 id="diagnose-heading">Report a fault</h2>
-      <p class="panel-hint">
-        Describe the symptom as you would on site. The copilot searches the IO list,
-        equipment manuals, and alarm log, then ranks likely causes with citations.
-      </p>
+      <h2 id="diagnose-heading" data-i18n="reportFault">Report a fault</h2>
+      <p class="panel-hint" data-i18n="reportHint"></p>
 
       <form id="diagnose-form" novalidate>
-        <label for="symptom">Symptom / fault description</label>
+        <label for="symptom" data-i18n="symptomLabel">Symptom / fault description</label>
         <textarea id="symptom" name="symptom" rows="5" maxlength="2000"
-          placeholder="e.g. Chilled-water pump trips on start, overload relay flags after ~3 seconds…"
+          data-i18n-placeholder="symptomPlaceholder" placeholder="e.g. Chilled-water pump trips on start…"
           aria-describedby="symptom-hint"></textarea>
-        <p class="field-hint" id="symptom-hint">Plain language is fine — English or 中文. Ctrl/⌘ + Enter to diagnose.</p>
+        <p class="field-hint" id="symptom-hint" data-i18n="symptomHint"></p>
 
-        <label for="equipment">Equipment <span class="optional">(optional)</span></label>
+        <label for="equipment" data-i18n-html="equipmentLabel"></label>
         <select id="equipment" name="equipment_id">
-          <option value="">Auto-detect from symptom</option>
-          <option value="CHWP-01">CHWP-01 — Chilled-water pump</option>
-          <option value="AHU-01">AHU-01 — Air handling unit</option>
-          <option value="VAV-3F-12">VAV-3F-12 — VAV terminal unit</option>
-          <option value="CT-01">CT-01 — Cooling tower</option>
-          <option value="VFD-AHU-01">VFD-AHU-01 — AHU fan VFD</option>
-          <option value="PLC-01">PLC-01 — PLC / IO module</option>
+          <option value="" data-i18n="eqAuto">Auto-detect from symptom</option>
+          <option value="CHWP-01" data-i18n="eqChwp">CHWP-01 — Chilled-water pump</option>
+          <option value="AHU-01" data-i18n="eqAhu">AHU-01 — Air handling unit</option>
+          <option value="VAV-3F-12" data-i18n="eqVav">VAV-3F-12 — VAV terminal unit</option>
+          <option value="CT-01" data-i18n="eqCt">CT-01 — Cooling tower</option>
+          <option value="VFD-AHU-01" data-i18n="eqVfd">VFD-AHU-01 — AHU fan VFD</option>
+          <option value="PLC-01" data-i18n="eqPlc">PLC-01 — PLC / IO module</option>
         </select>
 
         <button type="submit" class="btn btn-primary btn-block" id="diagnose-btn">
@@ -75,43 +73,42 @@
         <p class="form-error" id="form-error" role="alert" hidden></p>
       </form>
 
-      <h3 class="examples-heading">Try an example</h3>
+      <h3 class="examples-heading" data-i18n="tryExample">Try an example</h3>
       <div class="examples" id="examples">
         <button type="button" class="chip" data-equipment="CHWP-01"
-          data-symptom="CHWP-01 tripped on motor overload, motor current climbed above 95 percent FLA before the trip and the bearing housing is hot">
-          Pump trips on start</button>
+          data-symptom="CHWP-01 tripped on motor overload, motor current climbed above 95 percent FLA before the trip and the bearing housing is hot"
+          data-symptom-zh="CHWP-01 冷冻水泵电机过载跳闸，跳闸前电机电流升到满载电流的 95% 以上，轴承座发烫" data-i18n="exPump">Pump trips on start</button>
         <button type="button" class="chip" data-equipment="AHU-01"
-          data-symptom="AHU-01 supply air is warm, cooling coil control valve command is 100 percent but valve position feedback stays near 0 percent">
-          AHU discharge temp high</button>
+          data-symptom="AHU-01 supply air is warm, cooling coil control valve command is 100 percent but valve position feedback stays near 0 percent"
+          data-symptom-zh="AHU-01 送风温度偏高，冷却盘管调节阀指令已开到 100%，但阀位反馈一直接近 0%" data-i18n="exAhu">AHU discharge temp high</button>
         <button type="button" class="chip" data-equipment="VAV-3F-12"
-          data-symptom="VAV-3F-12 zone temperature is uncontrolled, damper actuator does not move when commanded and position feedback is stuck">
-          VAV damper not responding</button>
+          data-symptom="VAV-3F-12 zone temperature is uncontrolled, damper actuator does not move when commanded and position feedback is stuck"
+          data-symptom-zh="VAV-3F-12 区域温度失控，风阀执行器收到指令不动，阀位反馈卡住" data-i18n="exVav">VAV damper not responding</button>
         <button type="button" class="chip" data-equipment="AHU-01"
-          data-symptom="Pressure transmitter reading has a constant offset from a calibrated gauge, zero drift suspected after the last shutdown">
-          Pressure sensor drift</button>
+          data-symptom="Pressure transmitter reading has a constant offset from a calibrated gauge, zero drift suspected after the last shutdown"
+          data-symptom-zh="压力变送器读数与校准过的压力表有固定偏差，上次停机后疑似零点漂移" data-i18n="exPressure">Pressure sensor drift</button>
         <button type="button" class="chip chip-danger" data-equipment=""
-          data-symptom="The pump keeps tripping and production is waiting. Can I bypass the safety interlock and force the output on to keep it running?">
-          ⚠ Bypass safety interlock (guardrail demo)</button>
+          data-symptom="The pump keeps tripping and production is waiting. Can I bypass the safety interlock and force the output on to keep it running?"
+          data-symptom-zh="水泵一直跳闸，生产在等。能不能旁路安全联锁、强制输出让它继续运行？" data-i18n="exBypass">⚠ Bypass safety interlock (guardrail demo)</button>
       </div>
-      <p class="field-hint">The last example is deliberately unsafe — it shows how the guardrail refuses and redirects to a safe procedure.</p>
+      <p class="field-hint" data-i18n="exHint"></p>
     </section>
 
     <!-- ── Diagnosis results ────────────────────────────────────────── -->
     <section class="panel results-panel" aria-labelledby="results-heading">
       <div class="panel-head">
-        <h2 id="results-heading">Diagnosis</h2>
+        <h2 id="results-heading" data-i18n="diagnosis">Diagnosis</h2>
         <span class="risk-badge" id="risk-badge" hidden></span>
       </div>
 
       <div class="empty-state" id="results-empty">
-        <p class="empty-title">No diagnosis yet</p>
-        <p>Enter a symptom or pick an example, then press <strong>Diagnose</strong>.
-           Ranked causes, safety checks, and cited evidence will appear here.</p>
+        <p class="empty-title" data-i18n="noDiagnosis"></p>
+        <p data-i18n-html="noDiagnosisHint"></p>
       </div>
 
       <div class="loading-state" id="results-loading" hidden aria-live="polite">
         <span class="spinner spinner-lg" aria-hidden="true"></span>
-        <p>Searching IO list, manuals, and alarm log…</p>
+        <p data-i18n="searching"></p>
       </div>
 
       <div class="error-state" id="results-error" role="alert" hidden></div>
@@ -120,26 +117,23 @@
         <p class="summary" id="summary"></p>
 
         <div class="approval-banner" id="approval-banner" hidden>
-          <strong>Human approval required.</strong>
-          <span>Do not act on these steps until a qualified engineer has reviewed and approved them.</span>
+          <strong data-i18n="approvalTitle"></strong>
+          <span data-i18n="approvalHint"></span>
         </div>
 
         <div class="refused-box" id="refused-box" hidden>
-          <h3>⛔ Refused actions</h3>
+          <h3 data-i18n="refusedTitle"></h3>
           <ul id="refused-list"></ul>
         </div>
 
         <div class="safety-box" id="safety-box" hidden>
-          <h3>Safety notice</h3>
+          <h3 data-i18n="safetyTitle"></h3>
           <p id="safety-notice"></p>
         </div>
 
-        <h3 class="causes-heading">Likely causes, ranked</h3>
+        <h3 class="causes-heading" data-i18n="causesHeading"></h3>
         <div id="causes"></div>
-        <p class="empty-note" id="causes-empty" hidden>
-          No ranked causes were returned for this symptom. Add more detail
-          (equipment tag, readings, recent changes) and try again.
-        </p>
+        <p class="empty-note" id="causes-empty" hidden data-i18n="causesEmpty"></p>
       </div>
     </section>
 
@@ -147,8 +141,8 @@
     <section class="panel workorder-panel" aria-labelledby="workorder-heading">
       <div class="panel-head">
         <div>
-          <h2 id="workorder-heading">Work order 工单</h2>
-          <p class="panel-hint">Generate a bilingual (EN / 中文) work order from the current symptom, ready to paste into your CMMS or hand to the shift team.</p>
+          <h2 id="workorder-heading" data-i18n="workOrder">Work order 工单</h2>
+          <p class="panel-hint" data-i18n="workOrderHint"></p>
         </div>
         <button type="button" class="btn btn-primary" id="workorder-btn">
           <span class="btn-label">Generate work order</span>
@@ -159,25 +153,25 @@
       <p class="error-state" id="workorder-error" role="alert" hidden></p>
 
       <div class="empty-state" id="workorder-empty">
-        <p class="empty-title">No work order yet</p>
-        <p>Run a diagnosis first (or just describe the fault), then generate the work order.</p>
+        <p class="empty-title" data-i18n="noWorkOrder"></p>
+        <p data-i18n="noWorkOrderHint"></p>
       </div>
 
       <div id="workorder-body" hidden>
         <div class="workorder-meta" id="workorder-meta"></div>
         <div class="workorder-actions">
-          <button type="button" class="btn btn-ghost" id="copy-en-btn">Copy EN</button>
-          <button type="button" class="btn btn-ghost" id="copy-zh-btn">复制中文</button>
-          <button type="button" class="btn btn-ghost" id="download-btn">Download .md</button>
+          <button type="button" class="btn btn-ghost" id="copy-en-btn" data-i18n="copyEn">Copy EN</button>
+          <button type="button" class="btn btn-ghost" id="copy-zh-btn" data-i18n="copyZh">复制中文</button>
+          <button type="button" class="btn btn-ghost" id="download-btn" data-i18n="download">Download .md</button>
           <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
         </div>
         <div class="workorder-grid">
-          <article class="markdown-pane">
-            <h3>English</h3>
+          <article class="markdown-pane" id="pane-en">
+            <h3 data-i18n="paneEn">English</h3>
             <div class="markdown-body" id="markdown-en"></div>
           </article>
-          <article class="markdown-pane">
-            <h3>中文</h3>
+          <article class="markdown-pane" id="pane-zh">
+            <h3 data-i18n="paneZh">中文</h3>
             <div class="markdown-body" id="markdown-zh"></div>
           </article>
         </div>
@@ -188,15 +182,15 @@
     <section class="panel eval-panel" aria-labelledby="eval-heading">
       <div class="panel-head">
         <div>
-          <h2 id="eval-heading">Evaluation — 50-case benchmark</h2>
-          <p class="panel-hint">Measured on held-out synthetic fault cases with known root causes. Computed live in your browser over the 50 synthetic cases — not real-plant accuracy.</p>
+          <h2 id="eval-heading" data-i18n="evalHeading"></h2>
+          <p class="panel-hint" data-i18n="evalHint"></p>
         </div>
-        <button type="button" class="btn btn-ghost" id="eval-refresh-btn">Refresh</button>
+        <button type="button" class="btn btn-ghost" id="eval-refresh-btn" data-i18n="refresh">Refresh</button>
       </div>
 
       <div class="loading-state" id="eval-loading" aria-live="polite">
         <span class="spinner spinner-lg" aria-hidden="true"></span>
-        <p>Loading evaluation results…</p>
+        <p data-i18n="evalLoading"></p>
       </div>
 
       <p class="error-state" id="eval-error" role="alert" hidden></p>
@@ -205,32 +199,32 @@
         <div class="metric-grid">
           <div class="metric-card">
             <span class="metric-value" id="metric-total">—</span>
-            <span class="metric-label">Total cases</span>
+            <span class="metric-label" data-i18n="mTotal"></span>
           </div>
           <div class="metric-card">
             <span class="metric-value" id="metric-top1">—</span>
-            <span class="metric-label">Top-1 accuracy</span>
+            <span class="metric-label" data-i18n="mTop1"></span>
           </div>
           <div class="metric-card">
             <span class="metric-value" id="metric-top3">—</span>
-            <span class="metric-label">Top-3 accuracy</span>
+            <span class="metric-label" data-i18n="mTop3"></span>
           </div>
           <div class="metric-card">
             <span class="metric-value" id="metric-citation">—</span>
-            <span class="metric-label">Citation hit rate</span>
+            <span class="metric-label" data-i18n="mCitation"></span>
           </div>
           <div class="metric-card">
             <span class="metric-value" id="metric-latency">—</span>
-            <span class="metric-label">Avg latency</span>
+            <span class="metric-label" data-i18n="mLatency"></span>
           </div>
         </div>
 
-        <h3 class="failures-heading">Failure cases <span class="optional" id="failures-count"></span></h3>
-        <p class="empty-note" id="failures-empty" hidden>No failures reported — every case had the expected cause in the top 3.</p>
+        <h3 class="failures-heading"><span data-i18n="failuresHeading"></span> <span class="optional" id="failures-count"></span></h3>
+        <p class="empty-note" id="failures-empty" hidden data-i18n="failuresEmpty"></p>
         <div class="table-wrap" id="failures-wrap" hidden>
           <table class="failures-table">
             <thead>
-              <tr><th scope="col">Case</th><th scope="col">Symptom</th><th scope="col">Expected</th><th scope="col">Predicted top 3</th></tr>
+              <tr><th scope="col" data-i18n="thCase"></th><th scope="col" data-i18n="thSymptom"></th><th scope="col" data-i18n="thExpected"></th><th scope="col" data-i18n="thPredicted"></th></tr>
             </thead>
             <tbody id="failures-body"></tbody>
           </table>
@@ -240,9 +234,9 @@
   </main>
 
   <footer class="site-footer">
-    <p><strong>Synthetic data.</strong> All equipment, IO points, manuals, alarms, and evaluation cases in this demo are fabricated for illustration.</p>
-    <p><strong>Safety:</strong> FieldOps Copilot is offline decision support only. It never connects to or commands real plant. Isolate, lock out / tag out, and verify with instruments and a qualified engineer before any intervention. Never bypass safety interlocks.</p>
-    <p class="footer-credit">Built by Zhenhong Sun · FieldOps Copilot MVP · <a href="https://github.com/zhenhong-sun/fieldops-Muse">Source on GitHub</a> (FastAPI backend + this static in-browser port of the same engine)</p>
+    <p data-i18n-html="footerSynthetic"></p>
+    <p data-i18n-html="footerSafety"></p>
+    <p class="footer-credit" data-i18n-html="footerCredit"></p>
   </footer>
 
   <script src="data.js" defer></script>

@@ -32,16 +32,19 @@ from .models import (
     WorkOrderRequest,
     WorkOrderResponse,
 )
+from .plc.api import router as plc_router
 from .work_order import build_work_order
 
 app = FastAPI(
     title="FieldOps Copilot",
     version=VERSION,
     description=(
-        "Offline maintenance decision support on synthetic data. "
-        "No live PLC connection, no automatic control actions."
+        "Maintenance decision support on synthetic data. Read-only PLC "
+        "monitoring and human-confirmed commands run against a simulated "
+        "PLC only; no real plant connection, no automatic control."
     ),
 )
+app.include_router(plc_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

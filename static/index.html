@@ -35,9 +35,9 @@
       </div>
     </div>
     <p class="notice-bar">
-      <strong>Synthetic data · Offline decision support.</strong>
-      Demo only — not connected to any real PLC, BAS, or plant system. Every recommendation
-      requires verification by a qualified engineer before action.
+      <strong>Synthetic data · Simulated PLC only.</strong>
+      Demo only — monitoring and confirmed commands run against a local simulated PLC,
+      never real plant. Every recommendation requires verification by a qualified engineer.
     </p>
   </header>
 
@@ -184,6 +184,35 @@
       </div>
     </section>
 
+    <!-- ── PLC monitoring (simulated) ───────────────────────────────── -->
+    <section class="panel plc-panel" aria-labelledby="plc-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="plc-heading">PLC monitoring — read-only + human-confirmed commands</h2>
+          <p class="panel-hint">
+            Simulated PLC over Modbus TCP. The monitor only <em>reads</em> points/alarms;
+            a new alarm auto-runs diagnosis and queues a suggested command.
+            Nothing is dispatched until a named operator confirms it below.
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" id="plc-start-btn">Start simulated PLC</button>
+      </div>
+      <p class="field-hint" id="plc-status" aria-live="polite">Simulator not started.</p>
+      <div class="examples" id="plc-scenarios">
+        <button type="button" class="chip" data-scenario="pump_overload">Trigger: pump overload</button>
+        <button type="button" class="chip" data-scenario="ahu_valve_stuck">Trigger: AHU valve stuck</button>
+        <button type="button" class="chip" data-scenario="filter_clogged">Trigger: filter clogged</button>
+        <button type="button" class="chip" data-scenario="basin_low">Trigger: basin level low</button>
+        <button type="button" class="chip" data-scenario="normal">Reset to normal</button>
+      </div>
+      <label for="plc-operator">Operator name (required to confirm / reject)</label>
+      <input type="text" id="plc-operator" placeholder="e.g. Zhenhong Sun" autocomplete="name">
+      <h3 class="causes-heading">Pending actions 待确认</h3>
+      <div id="plc-actions"><p class="empty-note">No actions yet. Start the simulator and trigger a fault.</p></div>
+      <h3 class="causes-heading">Audit log 审计日志</h3>
+      <div id="plc-audit"><p class="empty-note">No audit entries yet.</p></div>
+    </section>
+
     <!-- ── Evaluation panel ─────────────────────────────────────────── -->
     <section class="panel eval-panel" aria-labelledby="eval-heading">
       <div class="panel-head">
@@ -241,7 +270,7 @@
 
   <footer class="site-footer">
     <p><strong>Synthetic data.</strong> All equipment, IO points, manuals, alarms, and evaluation cases in this demo are fabricated for illustration.</p>
-    <p><strong>Safety:</strong> FieldOps Copilot is offline decision support only. It never connects to or commands real plant. Isolate, lock out / tag out, and verify with instruments and a qualified engineer before any intervention. Never bypass safety interlocks.</p>
+    <p><strong>Safety:</strong> FieldOps Copilot monitors read-only and dispatches commands only after named human confirmation — in this demo, to a simulated PLC only, never real plant. Isolate, lock out / tag out, and verify with instruments and a qualified engineer before any intervention. Never bypass safety interlocks.</p>
     <p class="footer-credit">Built by Zhenhong Sun · FieldOps Copilot MVP</p>
   </footer>
 

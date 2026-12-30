@@ -659,3 +659,130 @@ els.evalRefreshBtn.addEventListener("click", loadEval);
 
 loadHealth();
 loadEval();
+
+/* ── PLC monitoring panel (simulated PLC) ────────────────────────────── */
+
+const plcEls = {
+  startBtn: $("plc-start-btn"),
+  status: $("plc-status"),
+  scenarios: $("plc-scenarios"),
+  operator: $("plc-operator"),
+  actions: $("plc-actions"),
+  audit: $("plc-audit"),
+};
+
+async function plcFetch(path, options) {
+  const res = await fetch(path, {
+    headers: { "Content-Type": "application/json" },
+    ...options,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+  return data;
+}
+
+function plcRenderActions(actions) {
+  plcEls.actions.textContent = "";
+  if (!actions.length) {
+    const p = document.createElement("p");
+    p.className = "empty-note";
+    p.textContent = "No actions yet. Start the simulator and trigger a fault.";
+    plcEls.actions.appendChild(p);
+    return;
+  }
+  for (const action of actions.slice().reverse()) {
+    const box = document.createElement("div");
+    box.className = "guidance-box";
+    const lines = [
+      `${action.id} · ${action.equipment} · ${action.alarm_id} · risk ${action.risk_level} · ${action.status}`,
+      `Top cause: ${action.top_cause} (${Math.round(action.top_confidence * 100)}%)`,
+      `Suggested command: ${action.suggested_command} — ${action.suggested_command_description}`,
+      `Work order: ${action.work_order_id} · citations: ${action.citations.join(", ")}`,
+    ];
+    if (action.confirmed_by) lines.push(`Handled by: ${action.confirmed_by}`);
+    for (const line of lines) {
+      const p = document.createElement("p");
+      p.textContent = line;
+      box.appendChild(p);
+    }
+    if (action.status === "pending_confirmation") {
+      for (const [label, verb] of [["Confirm & dispatch 确认下发", "confirm"],
+                                   ["Reject 拒绝", "reject"]]) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = verb === "confirm" ? "btn btn-primary" : "btn btn-ghost";
+        btn.textContent = label;
+        btn.addEventListener("click", async () => {
+          const operator = plcEls.operator.value.trim();
+          if (!operator) {
+            plcEls.status.textContent = "Enter operator name first — confirmation is audit-logged by name.";
+            return;
+          }
+          try {
+            await plcFetch(`/api/plc/actions/${action.id}/${verb}`, {
+              method: "POST", body: JSON.stringify({ operator }),
+            });
+            await plcRefresh();
+          } catch (err) {
+            plcEls.status.textContent = `Action failed: ${err.message}`;
+          }
+        });
+        box.appendChild(btn);
+      }
+    }
+    plcEls.actions.appendChild(box);
+  }
+}
+
+function plcRenderAudit(entries) {
+  plcEls.audit.textContent = "";
+  if (!entries.length) {
+    const p = document.createElement("p");
+    p.className = "empty-note";
+    p.textContent = "No audit entries yet.";
+    plcEls.audit.appendChild(p);
+    return;
+  }
+  for (const entry of entries.slice().reverse()) {
+    const p = document.createElement("p");
+    p.className = "field-hint";
+    p.textContent = `${entry.timestamp} · ${entry.event} · ${entry.action_id || ""} · by ${entry.actor || ""} · ${entry.command || ""}`;
+    plcEls.audit.appendChild(p);
+  }
+}
+
+async function plcRefresh() {
+  const [status, actions, audit] = await Promise.all([
+    plcFetch("/api/plc/status"), plcFetch("/api/plc/actions"), plcFetch("/api/plc/audit"),
+  ]);
+  plcEls.status.textContent = status.simulator_running
+    ? `Simulated PLC running (${status.plc_address}), scenario=${status.scenario}, pending actions=${status.pending_actions}. Read-only monitoring; dispatch only after confirmation.`
+    : "Simulator not started.";
+  plcRenderActions(actions.actions);
+  plcRenderAudit(audit.audit);
+}
+
+plcEls.startBtn.addEventListener("click", async () => {
+  try {
+    await plcFetch("/api/plc/demo/start", { method: "POST", body: "{}" });
+    await plcRefresh();
+  } catch (err) {
+    plcEls.status.textContent = `Start failed: ${err.message}`;
+  }
+});
+
+plcEls.scenarios.addEventListener("click", async (event) => {
+  const chip = event.target.closest("[data-scenario]");
+  if (!chip) return;
+  try {
+    await plcFetch("/api/plc/simulator/scenario", {
+      method: "POST", body: JSON.stringify({ name: chip.dataset.scenario }),
+    });
+    await plcRefresh();
+  } catch (err) {
+    plcEls.status.textContent = `Scenario failed: ${err.message}`;
+  }
+});
+
+plcRefresh().catch(() => {});
+setInterval(() => plcRefresh().catch(() => {}), 5000);

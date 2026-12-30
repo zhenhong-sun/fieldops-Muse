@@ -2,7 +2,7 @@
 
 **An offline, citation-grounded AI copilot that helps building and factory maintenance technicians triage equipment faults — ranked likely causes, safe checks, and bilingual work orders, retrieved from IO lists, manuals, and alarm logs.**
 
-> **Scope, stated plainly:** This is a portfolio / forward-deployed-engineering (FDE) demonstration project built entirely on **synthetic data**. It is **offline decision support only**: it does not connect to any real PLC, SCADA, or BMS, it never executes control actions, and it will not help bypass safety interlocks. Every diagnosis requires human confirmation before anyone touches equipment. There are no paying customers and no production deployment behind this repo — see [Safety & data statement](#safety--data-statement).
+> **Scope, stated plainly:** This is a portfolio / forward-deployed-engineering (FDE) demonstration project built entirely on **synthetic data**. Read-only PLC monitoring and human-confirmed commands are implemented and verified against a **simulated PLC** (local Modbus TCP server) — it does not connect to any real PLC, SCADA, or BMS, never executes control actions automatically, and will not help bypass safety interlocks. Every suggested command requires named human confirmation before dispatch. There are no paying customers and no production deployment behind this repo — see [Safety & data statement](#safety--data-statement) and [docs/PLC_INTEGRATION.md](docs/PLC_INTEGRATION.md).
 
 **▶ Live demo (synthetic data, runs entirely in your browser): https://zhenhong-sun.github.io/fieldops-Muse/** — the static build in `docs/` is a faithful in-browser port of the backend's deterministic local mode (same BM25 retrieval, safety guardrails, bilingual work orders and 50-case evaluation; rebuild with `python3 scripts/build_static_demo.py`).
 
@@ -25,6 +25,7 @@ FieldOps Copilot targets the first 15 minutes of that workflow: given a symptom 
 - **Bilingual work orders** — One click turns a diagnosis into an English + 中文 work order (title, priority, findings, steps, safety notes) ready to paste into a CMMS.
 - **Search endpoint** — Raw retrieval over the corpus, so a reviewer can inspect exactly what evidence the diagnosis had access to.
 - **Built-in evaluation** — 50 synthetic fault cases with known root causes; a script scores top-1 / top-3 cause accuracy, citation coverage, and guardrail behaviour, and writes a report. See [Evaluation](#evaluation).
+- **PLC read-only monitoring + semi-automatic commands (simulated PLC)** — A pymodbus Modbus TCP simulator exposes the 44 IO points / 37 alarms; a read-only connector (no write method exists on it) polls for alarm rising edges, auto-runs diagnosis + work order, and queues a suggested command. A named operator must confirm in the UI/API before the whitelisted command channel writes the command register; every step is audit-logged. Run `python scripts/plc_e2e_demo.py`. Real-PLC connection steps (Modbus / OPC UA / EtherNet/IP, segmentation, read-only accounts, point mapping): [docs/PLC_INTEGRATION.md](docs/PLC_INTEGRATION.md).
 - **Static frontend + Docker** — No build step; one container, one port.
 
 ## Architecture
@@ -256,7 +257,7 @@ Read these numbers for what they are: performance on a synthetic corpus the auth
 ## Safety & data statement
 
 - **Synthetic data only.** Every IO point, manual excerpt, alarm record, and eval case in `data/` was invented for this project. No customer, employer, or site data is included, and equipment tags (CHWP-01, AHU-01, …) are fictional.
-- **Offline decision support.** The service has no connection to any PLC, SCADA, BMS, or fieldbus, and contains no code path that writes to a controller. It cannot start, stop, or force anything.
+- **Simulated PLC only.** Monitoring and confirmed commands run against a local simulated PLC; the service has no connection to any real PLC, SCADA, BMS, or fieldbus. The monitoring connector is read-only in code (no write method), and the single write path is a whitelisted command register gated by named human confirmation plus audit log. It cannot start, stop, or force real equipment, and full automatic control is deliberately not implemented.
 - **Interlocks are never bypassed.** For high-risk requests the guardrail issues professional guidance — prerequisites, compliant checks, prohibitions and escalation — and never instructions to defeat interlocks, alarms, or protective trips. This is a hard rule in code, not a prompt suggestion, so it holds in local mode with no LLM involved.
 - **Human confirmation gate.** Every diagnosis and work order is a draft for a qualified technician and supervisor to approve. The UI and API both surface `requires_human_approval`.
 - **Local mode is not an LLM.** Without an API key, ranking is deterministic lexical retrieval plus rule-based reasoning. Responses say which mode produced them.

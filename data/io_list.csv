@@ -1,0 +1,45 @@
+tag,equipment,description,type,normal_state,alarm_limit,unit,signal_range
+CHWP01_RUN,CHWP-01,Chilled water pump run status feedback,DI,1 = running,0 while start command active > 10 s,-,24 VDC
+CHWP01_TRIP,CHWP-01,Chilled water pump motor overload trip contact,DI,0 = healthy,1 = tripped,-,24 VDC
+CHWP01_CURR,CHWP-01,Chilled water pump motor current,AI,62-78 A,> 92 A (FLA 96 A),A,4-20 mA
+CHWP01_SUCT_P,CHWP-01,Chilled water pump suction pressure,AI,280-340 kPa,< 180 kPa,kPa,4-20 mA
+CHWP01_DISCH_P,CHWP-01,Chilled water pump discharge pressure,AI,520-620 kPa,> 700 kPa,kPa,4-20 mA
+CHWP01_FLOW_SW,CHWP-01,Chilled water flow switch paddle contact,DI,1 = flow proven,0 while pump running > 30 s,-,24 VDC
+CHWP01_VIB,CHWP-01,Chilled water pump bearing vibration velocity,AI,1.5-3.5 mm/s,> 7.1 mm/s,mm/s,4-20 mA
+CHWP01_BRG_T,CHWP-01,Chilled water pump bearing temperature RTD,AI,45-65 C,> 85 C,C,Pt100
+CHWP01_START_CMD,CHWP-01,Chilled water pump start command output,DO,1 = start,-,-,24 VDC relay
+CHWP01_SEAL_LEAK,CHWP-01,Pump mechanical seal leak detector in drip tray,DI,0 = dry,1 = water detected,-,24 VDC
+AHU01_SF_RUN,AHU-01,AHU supply fan run status feedback,DI,1 = running,0 while commanded > 15 s,-,24 VDC
+AHU01_SF_FAULT,AHU-01,AHU supply fan VFD fault contact,DI,0 = healthy,1 = drive fault,-,24 VDC
+AHU01_DAT,AHU-01,AHU discharge air temperature sensor,AI,12-14 C,> 18 C in cooling mode,C,Pt1000
+AHU01_RAT,AHU-01,AHU return air temperature sensor,AI,23-25 C,> 28 C,C,Pt1000
+AHU01_FILTER_DP,AHU-01,AHU filter differential pressure transmitter,AI,60-120 Pa,> 250 Pa,Pa,0-10 V
+AHU01_DUCT_P,AHU-01,AHU supply duct static pressure transmitter,AI,450-550 Pa,< 200 Pa or > 800 Pa,Pa,4-20 mA
+AHU01_CCV_CMD,AHU-01,AHU cooling coil chilled water valve command,AO,40-80 % open,-,%,0-10 V
+AHU01_CCV_FB,AHU-01,AHU cooling coil valve position feedback,AI,Tracks command within 5 %,Deviation > 15 % for 5 min,%,0-10 V
+AHU01_FREEZE,AHU-01,AHU freeze protection thermostat (freeze stat) contact,DI,0 = healthy,1 = freeze trip,-,24 VDC
+AHU01_OA_DMP,AHU-01,AHU outdoor air damper command,AO,15-30 % open,-,%,0-10 V
+AHU01_RH,AHU-01,AHU return air relative humidity sensor,AI,45-60 %RH,> 75 %RH,%RH,0-10 V
+AHU01_SF_SPEED,AHU-01,AHU supply fan VFD speed reference,AO,35-48 Hz,-,Hz,Modbus
+CT01_FAN_RUN,CT-01,Cooling tower fan run status feedback,DI,1 = running,0 while commanded > 15 s,-,24 VDC
+CT01_FAN_CURR,CT-01,Cooling tower fan motor current,AI,18-24 A,> 30 A (FLA 31 A),A,4-20 mA
+CT01_VIB,CT-01,Cooling tower fan vibration switch / transmitter,AI,1.0-2.8 mm/s,> 7.1 mm/s,mm/s,4-20 mA
+CT01_BASIN_LVL,CT-01,Cooling tower basin water level transmitter,AI,65-85 %,< 40 %,%,4-20 mA
+CT01_MAKEUP_VLV,CT-01,Cooling tower make-up water solenoid valve output,DO,Cycles to hold level,Open > 60 min continuously,-,24 VDC relay
+CT01_CWS_T,CT-01,Condenser water supply temperature (tower outlet),AI,29-32 C,> 36 C,C,Pt100
+CT01_CWR_T,CT-01,Condenser water return temperature (tower inlet),AI,34-37 C,> 40 C,C,Pt100
+VAV12_DMP_CMD,VAV-3F-12,VAV box damper command,AO,30-90 % open,-,%,0-10 V
+VAV12_DMP_FB,VAV-3F-12,VAV box damper position feedback,AI,Tracks command within 8 %,Deviation > 20 % for 5 min,%,0-10 V
+VAV12_FLOW,VAV-3F-12,VAV box airflow sensor (flow ring) reading,AI,180-420 L/s,< 60 L/s at full command,L/s,0-10 V
+VAV12_ZONE_T,VAV-3F-12,"VAV zone temperature sensor, 3F open office",AI,22-24 C,> 26.5 C,C,10k thermistor
+VAV12_RH_VLV,VAV-3F-12,VAV reheat hot water valve command,AO,0 % in cooling mode,> 0 % while cooling demand high,%,0-10 V
+VFD01_FREQ,VFD-AHU-01,AHU supply fan VFD output frequency feedback,AI,35-48 Hz,0 Hz while run command active,Hz,Modbus
+VFD01_CURR,VFD-AHU-01,AHU supply fan VFD output current,AI,55-80 A,> 110 A,A,Modbus
+VFD01_DCBUS,VFD-AHU-01,VFD DC bus voltage,AI,530-580 VDC,< 420 VDC,VDC,Modbus
+VFD01_HS_T,VFD-AHU-01,VFD heatsink temperature,AI,45-70 C,> 90 C,C,Modbus
+MCC01_CTRL_V,MCC-01,Motor control centre control transformer secondary voltage,AI,22-25 VAC,< 19 VAC,VAC,0-10 V scaled
+MCC01_CONTACTOR,MCC-01,Pump motor starter contactor auxiliary contact,DI,Steady 1 while running,Rapid toggling > 5 changes / 10 s,-,24 VDC
+PLC01_AI1_RAW,PLC-01,PLC analog input channel 1 raw counts (spare / test channel),AI,Varies with signal,Frozen value > 10 min,counts,4-20 mA module
+PLC01_COMMS_OK,PLC-01,PLC to VFD Modbus communication health flag,DI,1 = healthy,0 = communication timeout,-,Internal
+PLC01_CPU_LOAD,PLC-01,PLC CPU scan load,AI,20-45 %,> 85 %,%,Internal
+PLC01_PS_V,PLC-01,PLC 24 VDC power supply output voltage,AI,23.5-24.5 VDC,< 21 VDC,VDC,Internal

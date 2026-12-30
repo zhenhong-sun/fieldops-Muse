@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment / secrets — .env.example is the committed template;
+# a real .env (with an API key) must never be committed.
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs / temp
+*.log
+tmp/
+
+# Evaluation outputs:
+# eval/results.json and eval/REPORT.md are intentionally NOT ignored.
+# They are the published evidence behind every metric quoted in the README
+# and resume bullets, and the Docker image copies eval/ at build time —
+# keeping them in the repo means a fresh clone can build and demo without
+# re-running the harness first. Only throwaway per-run artefacts are ignored.
+eval/*.tmp
+eval/*.bak

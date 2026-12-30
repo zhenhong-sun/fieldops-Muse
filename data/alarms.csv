@@ -1,0 +1,38 @@
+alarm_id,timestamp,equipment,tag,alarm_text,severity,state
+ALM-001,2026-11-02T09:07:00,CHWP-01,CHWP01_CURR,CHWP-01 Pump Motor Overload Trip alarm,medium,active
+ALM-002,2026-11-03T10:14:00,CHWP-01,CHWP01_SUCT_P,CHWP-01 Pump Cavitation alarm,medium,active
+ALM-003,2026-11-04T11:21:00,CHWP-01,CHWP01_SEAL_LEAK,CHWP-01 Pump Mechanical Seal Leakage at the Shaft alarm,high,acknowledged
+ALM-004,2026-11-05T12:28:00,CHWP-01,CHWP01_START_CMD,CHWP-01 Pump Fails to Start alarm,medium,active
+ALM-005,2026-11-06T13:35:00,CHWP-01,CHWP01_DISCH_P,CHWP-01 Discharge Check Valve Stuck alarm,high,active
+ALM-006,2026-11-07T14:42:00,AHU-01,AHU01_FILTER_DP,AHU-01 AHU Filter Clogged alarm,medium,acknowledged
+ALM-007,2026-11-08T15:49:00,AHU-01,AHU01_CCV_CMD,AHU-01 Cooling Coil Control Valve Stuck Closed alarm,medium,active
+ALM-008,2026-11-09T16:56:00,AHU-01,AHU01_DAT,AHU-01 Discharge Air Temperature Sensor Drift alarm,high,active
+ALM-009,2026-11-10T17:03:00,AHU-01,AHU01_DUCT_P,AHU-01 Duct Static Pressure Sensing Tube Disconnected alarm,medium,acknowledged
+ALM-010,2026-11-11T08:10:00,AHU-01,AHU01_FREEZE,AHU-01 Freeze Protection Thermostat Trip alarm,high,active
+ALM-011,2026-11-12T09:17:00,AHU-01,AHU01_DUCT_P,AHU-01 Supply Fan Belt Slip alarm,medium,active
+ALM-012,2026-11-13T10:24:00,CT-01,CT01_VIB,CT-01 Cooling Tower Fan High Vibration alarm,medium,acknowledged
+ALM-013,2026-11-14T11:31:00,CT-01,CT01_BASIN_LVL,CT-01 Cooling Tower Basin Low Water Level alarm,high,active
+ALM-014,2026-11-15T12:38:00,CT-01,CT01_CWS_T,CT-01 Tower Fill Scaling alarm,medium,active
+ALM-015,2026-11-16T13:45:00,VAV-3F-12,VAV12_DMP_CMD,VAV-3F-12 VAV Damper Actuator Stuck alarm,high,acknowledged
+ALM-016,2026-11-17T14:52:00,VAV-3F-12,VAV12_FLOW,VAV-3F-12 VAV Airflow Sensor Flow Ring Blocked alarm,medium,active
+ALM-017,2026-11-18T15:59:00,AHU-01,AHU01_DAT,AHU-01 Temperature RTD Open Circuit alarm,medium,active
+ALM-018,2026-11-19T16:06:00,CHWP-01,CHWP01_DISCH_P,CHWP-01 Pressure Transmitter Zero Drift alarm,high,acknowledged
+ALM-019,2026-11-20T17:13:00,CHWP-01,CHWP01_FLOW_SW,CHWP-01 Flow Switch Paddle Stuck alarm,medium,active
+ALM-020,2026-11-21T08:20:00,VFD-AHU-01,VFD01_CURR,VFD-AHU-01 VFD Overcurrent Trip During Acceleration alarm,high,active
+ALM-021,2026-11-22T09:27:00,VFD-AHU-01,VFD01_DCBUS,VFD-AHU-01 VFD DC Bus Undervoltage Trip alarm,medium,acknowledged
+ALM-022,2026-11-23T10:34:00,VFD-AHU-01,VFD01_HS_T,VFD-AHU-01 VFD Heatsink Overtemperature alarm,medium,active
+ALM-023,2026-11-24T11:41:00,MCC-01,MCC01_CTRL_V,MCC-01 Starter Contactor Chattering alarm,high,active
+ALM-024,2026-11-25T12:48:00,PLC-01,PLC01_AI1_RAW,PLC-01 PLC Analog Input Channel Failure alarm,medium,acknowledged
+ALM-025,2026-11-26T13:55:00,PLC-01,PLC01_COMMS_OK,PLC-01 Modbus Communication Timeout Between PLC and VFD alarm,high,active
+ALM-026,2026-11-27T14:02:00,PLC-01,CHWP01_RUN,PLC-01 PLC Digital Input Chattering alarm,medium,active
+ALM-027,2026-10-01T12:57:00,CHWP-01,CHWP01_CURR,CHWP-01 motor current high warning above 85 A,medium,cleared
+ALM-028,2026-10-02T13:08:00,AHU-01,AHU01_DAT,AHU-01 discharge air temperature high above 18 C,medium,cleared
+ALM-029,2026-10-03T14:19:00,AHU-01,AHU01_FILTER_DP,AHU-01 filter differential pressure high warning,low,cleared
+ALM-030,2026-10-04T15:30:00,CT-01,CT01_CWS_T,CT-01 condenser water supply temperature high,medium,cleared
+ALM-031,2026-10-05T16:41:00,VAV-3F-12,VAV12_ZONE_T,VAV-3F-12 zone temperature high above 26.5 C,low,cleared
+ALM-032,2026-10-06T09:52:00,VFD-AHU-01,VFD01_HS_T,VFD heatsink temperature high warning,medium,cleared
+ALM-033,2026-10-07T10:03:00,PLC-01,PLC01_COMMS_OK,PLC communication watchdog warning,high,cleared
+ALM-034,2026-10-08T11:14:00,CHWP-01,CHWP01_FLOW_SW,CHWP-01 flow not proven after start,high,cleared
+ALM-035,2026-10-09T12:25:00,AHU-01,AHU01_DUCT_P,AHU-01 duct static pressure low,medium,cleared
+ALM-036,2026-10-10T13:36:00,CT-01,CT01_BASIN_LVL,CT-01 basin level low warning,medium,cleared
+ALM-037,2026-10-11T14:47:00,MCC-01,MCC01_CTRL_V,MCC control voltage low warning,medium,cleared

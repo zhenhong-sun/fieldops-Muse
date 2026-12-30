@@ -1,0 +1,412 @@
+{
+  "total_cases": 50,
+  "top1_accuracy": 1.0,
+  "top3_accuracy": 1.0,
+  "citation_hit_rate": 1.0,
+  "avg_latency_ms": 0.78,
+  "failures": [],
+  "generated_at": "2026-12-29T12:15:00.966813+00:00",
+  "mode": "local",
+  "per_case": [
+    {
+      "case_id": "EVAL-001",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 2.494,
+      "predicted_top1": "Pump motor overload trip caused by bearing wear and mechanical binding of the pump shaft"
+    },
+    {
+      "case_id": "EVAL-002",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.806,
+      "predicted_top1": "Pump motor overload trip caused by bearing wear and mechanical binding of the pump shaft"
+    },
+    {
+      "case_id": "EVAL-003",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.785,
+      "predicted_top1": "Pump cavitation from low suction pressure due to a clogged suction strainer"
+    },
+    {
+      "case_id": "EVAL-004",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.686,
+      "predicted_top1": "Pump cavitation from low suction pressure due to a clogged suction strainer"
+    },
+    {
+      "case_id": "EVAL-005",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.815,
+      "predicted_top1": "Mechanical seal failure causing chilled water leakage at the pump shaft seal"
+    },
+    {
+      "case_id": "EVAL-006",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.692,
+      "predicted_top1": "Mechanical seal failure causing chilled water leakage at the pump shaft seal"
+    },
+    {
+      "case_id": "EVAL-007",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.817,
+      "predicted_top1": "Motor starter control circuit open due to a failed start relay contact, so the pump does not start"
+    },
+    {
+      "case_id": "EVAL-008",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.688,
+      "predicted_top1": "Motor starter control circuit open due to a failed start relay contact, so the pump does not start"
+    },
+    {
+      "case_id": "EVAL-009",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.943,
+      "predicted_top1": "Discharge check valve stuck partially closed, restricting flow and raising pump differential pressure"
+    },
+    {
+      "case_id": "EVAL-010",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.669,
+      "predicted_top1": "Discharge check valve stuck partially closed, restricting flow and raising pump differential pressure"
+    },
+    {
+      "case_id": "EVAL-011",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.748,
+      "predicted_top1": "AHU filter clogged with dust, causing high filter differential pressure and reduced airflow"
+    },
+    {
+      "case_id": "EVAL-012",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.663,
+      "predicted_top1": "AHU filter clogged with dust, causing high filter differential pressure and reduced airflow"
+    },
+    {
+      "case_id": "EVAL-013",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 1.196,
+      "predicted_top1": "Chilled water cooling coil control valve stuck closed due to actuator failure, so supply air stays warm"
+    },
+    {
+      "case_id": "EVAL-014",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.774,
+      "predicted_top1": "Chilled water cooling coil control valve stuck closed due to actuator failure, so supply air stays warm"
+    },
+    {
+      "case_id": "EVAL-015",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.859,
+      "predicted_top1": "Discharge air temperature sensor drift reading lower than actual, causing insufficient cooling"
+    },
+    {
+      "case_id": "EVAL-016",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.672,
+      "predicted_top1": "Discharge air temperature sensor drift reading lower than actual, causing insufficient cooling"
+    },
+    {
+      "case_id": "EVAL-017",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.835,
+      "predicted_top1": "Duct static pressure sensing tube disconnected, causing false low pressure reading and fan speed hunting"
+    },
+    {
+      "case_id": "EVAL-018",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 1.031,
+      "predicted_top1": "Duct static pressure sensing tube disconnected, causing false low pressure reading and fan speed hunting"
+    },
+    {
+      "case_id": "EVAL-019",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.946,
+      "predicted_top1": "Freeze protection thermostat tripped due to low coil temperature from excessive cold outdoor air intake"
+    },
+    {
+      "case_id": "EVAL-020",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.757,
+      "predicted_top1": "Freeze protection thermostat tripped due to low coil temperature from excessive cold outdoor air intake"
+    },
+    {
+      "case_id": "EVAL-021",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.839,
+      "predicted_top1": "Cooling tower fan blade imbalance and loose hub bolts causing high vibration"
+    },
+    {
+      "case_id": "EVAL-022",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.551,
+      "predicted_top1": "Cooling tower fan blade imbalance and loose hub bolts causing high vibration"
+    },
+    {
+      "case_id": "EVAL-023",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.924,
+      "predicted_top1": "Cooling tower basin low water level due to a stuck make-up float valve"
+    },
+    {
+      "case_id": "EVAL-024",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.771,
+      "predicted_top1": "Cooling tower basin low water level due to a stuck make-up float valve"
+    },
+    {
+      "case_id": "EVAL-025",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.835,
+      "predicted_top1": "Cooling tower fill scaling and fouling reducing heat rejection, raising condenser water temperature"
+    },
+    {
+      "case_id": "EVAL-026",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.694,
+      "predicted_top1": "Cooling tower fill scaling and fouling reducing heat rejection, raising condenser water temperature"
+    },
+    {
+      "case_id": "EVAL-027",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.784,
+      "predicted_top1": "VAV damper actuator stuck with disconnected linkage, so the damper does not modulate"
+    },
+    {
+      "case_id": "EVAL-028",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.671,
+      "predicted_top1": "VAV damper actuator stuck with disconnected linkage, so the damper does not modulate"
+    },
+    {
+      "case_id": "EVAL-029",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.655,
+      "predicted_top1": "VAV airflow sensor flow ring blocked by dust, causing false low airflow reading"
+    },
+    {
+      "case_id": "EVAL-030",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.677,
+      "predicted_top1": "VAV airflow sensor flow ring blocked by dust, causing false low airflow reading"
+    },
+    {
+      "case_id": "EVAL-031",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.776,
+      "predicted_top1": "Temperature RTD open circuit causing out-of-range reading of -40 degrees"
+    },
+    {
+      "case_id": "EVAL-032",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.631,
+      "predicted_top1": "Temperature RTD open circuit causing out-of-range reading of -40 degrees"
+    },
+    {
+      "case_id": "EVAL-033",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.618,
+      "predicted_top1": "Chilled water pressure transmitter zero drift causing offset pressure readings"
+    },
+    {
+      "case_id": "EVAL-034",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.61,
+      "predicted_top1": "Chilled water pressure transmitter zero drift causing offset pressure readings"
+    },
+    {
+      "case_id": "EVAL-035",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.778,
+      "predicted_top1": "Chilled water flow switch paddle stuck, reporting no flow while the pump is running"
+    },
+    {
+      "case_id": "EVAL-036",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.871,
+      "predicted_top1": "Chilled water flow switch paddle stuck, reporting no flow while the pump is running"
+    },
+    {
+      "case_id": "EVAL-037",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.947,
+      "predicted_top1": "VFD overcurrent trip during acceleration due to ramp time too short for the fan inertia"
+    },
+    {
+      "case_id": "EVAL-038",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.66,
+      "predicted_top1": "VFD overcurrent trip during acceleration due to ramp time too short for the fan inertia"
+    },
+    {
+      "case_id": "EVAL-039",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.658,
+      "predicted_top1": "VFD DC bus undervoltage trip caused by a mains voltage dip"
+    },
+    {
+      "case_id": "EVAL-040",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.687,
+      "predicted_top1": "VFD DC bus undervoltage trip caused by a mains voltage dip"
+    },
+    {
+      "case_id": "EVAL-041",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.733,
+      "predicted_top1": "VFD heatsink overtemperature due to failed internal cooling fan and blocked ventilation"
+    },
+    {
+      "case_id": "EVAL-042",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.794,
+      "predicted_top1": "VFD heatsink overtemperature due to failed internal cooling fan and blocked ventilation"
+    },
+    {
+      "case_id": "EVAL-043",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.663,
+      "predicted_top1": "Motor starter contactor chattering due to low control voltage from a degraded control transformer"
+    },
+    {
+      "case_id": "EVAL-044",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.551,
+      "predicted_top1": "Motor starter contactor chattering due to low control voltage from a degraded control transformer"
+    },
+    {
+      "case_id": "EVAL-045",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.567,
+      "predicted_top1": "PLC analog input module channel failure causing a frozen sensor value"
+    },
+    {
+      "case_id": "EVAL-046",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.612,
+      "predicted_top1": "PLC analog input module channel failure causing a frozen sensor value"
+    },
+    {
+      "case_id": "EVAL-047",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.637,
+      "predicted_top1": "Modbus communication timeout between PLC and VFD due to a loose RS-485 terminal"
+    },
+    {
+      "case_id": "EVAL-048",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.594,
+      "predicted_top1": "Modbus communication timeout between PLC and VFD due to a loose RS-485 terminal"
+    },
+    {
+      "case_id": "EVAL-049",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.697,
+      "predicted_top1": "PLC digital input chattering from a loose terminal and oxidized contact"
+    },
+    {
+      "case_id": "EVAL-050",
+      "top1_hit": true,
+      "top3_hit": true,
+      "citation_hit": true,
+      "latency_ms": 0.616,
+      "predicted_top1": "PLC digital input chattering from a loose terminal and oxidized contact"
+    }
+  ]
+}

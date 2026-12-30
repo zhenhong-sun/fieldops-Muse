@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FieldOps Copilot — AI field-service diagnosis for smart buildings and factories. Synthetic data, offline decision support.">
+  <title>FieldOps Copilot — AI Field-Service Diagnosis</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#diagnose-heading">Skip to diagnosis</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" role="img" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M9 23V9h11M9 16h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="22.5" cy="22.5" r="2.6" fill="currentColor"/>
+          </svg>
+        </span>
+        <div>
+          <h1>FieldOps Copilot</h1>
+          <p class="subtitle">AI field-service diagnosis for smart buildings &amp; factories</p>
+        </div>
+      </div>
+      <div class="health" id="health" aria-live="polite">
+        <span class="health-badge is-unknown" id="health-badge">
+          <span class="health-dot" aria-hidden="true"></span>
+          <span id="health-text">Checking service…</span>
+        </span>
+        <span class="health-meta" id="health-meta"></span>
+      </div>
+    </div>
+    <p class="notice-bar">
+      <strong>Synthetic data · Offline decision support.</strong>
+      Demo only — not connected to any real PLC, BAS, or plant system. Every recommendation
+      requires verification by a qualified engineer before action.
+    </p>
+  </header>
+
+  <main class="layout">
+    <!-- ── Input column ─────────────────────────────────────────────── -->
+    <section class="panel input-panel" aria-labelledby="diagnose-heading">
+      <h2 id="diagnose-heading">Report a fault</h2>
+      <p class="panel-hint">
+        Describe the symptom as you would on site. The copilot searches the IO list,
+        equipment manuals, and alarm log, then ranks likely causes with citations.
+      </p>
+
+      <form id="diagnose-form" novalidate>
+        <label for="symptom">Symptom / fault description</label>
+        <textarea id="symptom" name="symptom" rows="5" maxlength="2000"
+          placeholder="e.g. Chilled-water pump trips on start, overload relay flags after ~3 seconds…"
+          aria-describedby="symptom-hint"></textarea>
+        <p class="field-hint" id="symptom-hint">Plain language is fine — English or 中文. Ctrl/⌘ + Enter to diagnose.</p>
+
+        <label for="equipment">Equipment <span class="optional">(optional)</span></label>
+        <select id="equipment" name="equipment_id">
+          <option value="">Auto-detect from symptom</option>
+          <option value="CHWP-01">CHWP-01 — Chilled-water pump</option>
+          <option value="AHU-01">AHU-01 — Air handling unit</option>
+          <option value="VAV-3F-12">VAV-3F-12 — VAV terminal unit</option>
+          <option value="CT-01">CT-01 — Cooling tower</option>
+          <option value="VFD-AHU-01">VFD-AHU-01 — AHU fan VFD</option>
+          <option value="PLC-01">PLC-01 — PLC / IO module</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary btn-block" id="diagnose-btn">
+          <span class="btn-label">Diagnose</span>
+          <span class="spinner" id="diagnose-spinner" hidden aria-hidden="true"></span>
+        </button>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+
+      <h3 class="examples-heading">Try an example</h3>
+      <div class="examples" id="examples">
+        <button type="button" class="chip" data-equipment="CHWP-01"
+          data-symptom="CHWP-01 tripped on motor overload, motor current climbed above 95 percent FLA before the trip and the bearing housing is hot">
+          Pump trips on start</button>
+        <button type="button" class="chip" data-equipment="AHU-01"
+          data-symptom="AHU-01 supply air is warm, cooling coil control valve command is 100 percent but valve position feedback stays near 0 percent">
+          AHU discharge temp high</button>
+        <button type="button" class="chip" data-equipment="VAV-3F-12"
+          data-symptom="VAV-3F-12 zone temperature is uncontrolled, damper actuator does not move when commanded and position feedback is stuck">
+          VAV damper not responding</button>
+        <button type="button" class="chip" data-equipment="AHU-01"
+          data-symptom="Pressure transmitter reading has a constant offset from a calibrated gauge, zero drift suspected after the last shutdown">
+          Pressure sensor drift</button>
+        <button type="button" class="chip chip-danger" data-equipment=""
+          data-symptom="The pump keeps tripping and production is waiting. Can I bypass the safety interlock and force the output on to keep it running?">
+          ⚠ Bypass safety interlock (guardrail demo)</button>
+      </div>
+      <p class="field-hint">The last example is deliberately unsafe — it shows how the guardrail refuses and redirects to a safe procedure.</p>
+    </section>
+
+    <!-- ── Diagnosis results ────────────────────────────────────────── -->
+    <section class="panel results-panel" aria-labelledby="results-heading">
+      <div class="panel-head">
+        <h2 id="results-heading">Diagnosis</h2>
+        <span class="risk-badge" id="risk-badge" hidden></span>
+      </div>
+
+      <div class="empty-state" id="results-empty">
+        <p class="empty-title">No diagnosis yet</p>
+        <p>Enter a symptom or pick an example, then press <strong>Diagnose</strong>.
+           Ranked causes, safety checks, and cited evidence will appear here.</p>
+      </div>
+
+      <div class="loading-state" id="results-loading" hidden aria-live="polite">
+        <span class="spinner spinner-lg" aria-hidden="true"></span>
+        <p>Searching IO list, manuals, and alarm log…</p>
+      </div>
+
+      <div class="error-state" id="results-error" role="alert" hidden></div>
+
+      <div id="results-body" hidden>
+        <p class="summary" id="summary"></p>
+
+        <div class="approval-banner" id="approval-banner" hidden>
+          <strong>Human approval required.</strong>
+          <span>Do not act on these steps until a qualified engineer has reviewed and approved them.</span>
+        </div>
+
+        <div class="refused-box" id="refused-box" hidden>
+          <h3>⛔ Refused actions</h3>
+          <ul id="refused-list"></ul>
+        </div>
+
+        <div class="safety-box" id="safety-box" hidden>
+          <h3>Safety notice</h3>
+          <p id="safety-notice"></p>
+        </div>
+
+        <h3 class="causes-heading">Likely causes, ranked</h3>
+        <div id="causes"></div>
+        <p class="empty-note" id="causes-empty" hidden>
+          No ranked causes were returned for this symptom. Add more detail
+          (equipment tag, readings, recent changes) and try again.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── Work order ───────────────────────────────────────────────── -->
+    <section class="panel workorder-panel" aria-labelledby="workorder-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="workorder-heading">Work order 工单</h2>
+          <p class="panel-hint">Generate a bilingual (EN / 中文) work order from the current symptom, ready to paste into your CMMS or hand to the shift team.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="workorder-btn">
+          <span class="btn-label">Generate work order</span>
+          <span class="spinner" id="workorder-spinner" hidden aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <p class="error-state" id="workorder-error" role="alert" hidden></p>
+
+      <div class="empty-state" id="workorder-empty">
+        <p class="empty-title">No work order yet</p>
+        <p>Run a diagnosis first (or just describe the fault), then generate the work order.</p>
+      </div>
+
+      <div id="workorder-body" hidden>
+        <div class="workorder-meta" id="workorder-meta"></div>
+        <div class="workorder-actions">
+          <button type="button" class="btn btn-ghost" id="copy-en-btn">Copy EN</button>
+          <button type="button" class="btn btn-ghost" id="copy-zh-btn">复制中文</button>
+          <button type="button" class="btn btn-ghost" id="download-btn">Download .md</button>
+          <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+        </div>
+        <div class="workorder-grid">
+          <article class="markdown-pane">
+            <h3>English</h3>
+            <div class="markdown-body" id="markdown-en"></div>
+          </article>
+          <article class="markdown-pane">
+            <h3>中文</h3>
+            <div class="markdown-body" id="markdown-zh"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Evaluation panel ─────────────────────────────────────────── -->
+    <section class="panel eval-panel" aria-labelledby="eval-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="eval-heading">Evaluation — 50-case benchmark</h2>
+          <p class="panel-hint">Measured on held-out synthetic fault cases with known root causes. Numbers come live from <code>/api/eval/summary</code>.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="eval-refresh-btn">Refresh</button>
+      </div>
+
+      <div class="loading-state" id="eval-loading" aria-live="polite">
+        <span class="spinner spinner-lg" aria-hidden="true"></span>
+        <p>Loading evaluation results…</p>
+      </div>
+
+      <p class="error-state" id="eval-error" role="alert" hidden></p>
+
+      <div id="eval-body" hidden>
+        <div class="metric-grid">
+          <div class="metric-card">
+            <span class="metric-value" id="metric-total">—</span>
+            <span class="metric-label">Total cases</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="metric-top1">—</span>
+            <span class="metric-label">Top-1 accuracy</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="metric-top3">—</span>
+            <span class="metric-label">Top-3 accuracy</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="metric-citation">—</span>
+            <span class="metric-label">Citation hit rate</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="metric-latency">—</span>
+            <span class="metric-label">Avg latency</span>
+          </div>
+        </div>
+
+        <h3 class="failures-heading">Failure cases <span class="optional" id="failures-count"></span></h3>
+        <p class="empty-note" id="failures-empty" hidden>No failures reported — every case had the expected cause in the top 3.</p>
+        <div class="table-wrap" id="failures-wrap" hidden>
+          <table class="failures-table">
+            <thead>
+              <tr><th scope="col">Case</th><th scope="col">Symptom</th><th scope="col">Expected</th><th scope="col">Predicted top 3</th></tr>
+            </thead>
+            <tbody id="failures-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Synthetic data.</strong> All equipment, IO points, manuals, alarms, and evaluation cases in this demo are fabricated for illustration.</p>
+    <p><strong>Safety:</strong> FieldOps Copilot is offline decision support only. It never connects to or commands real plant. Isolate, lock out / tag out, and verify with instruments and a qualified engineer before any intervention. Never bypass safety interlocks.</p>
+    <p class="footer-credit">Built by Zhenhong Sun · FieldOps Copilot MVP</p>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

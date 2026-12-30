@@ -1,0 +1,690 @@
+[
+  {
+    "id": "EVAL-001",
+    "symptom": "CHWP-01 tripped on motor overload, motor current climbed above 95 percent FLA before the trip and the bearing housing is hot",
+    "equipment_id": "CHWP-01",
+    "expected_cause": "Pump motor overload trip caused by bearing wear and mechanical binding of the pump shaft",
+    "expected_keywords": [
+      "bearing wear",
+      "mechanical binding"
+    ],
+    "expected_citations": [
+      "MAN-1.1",
+      "ALM-001"
+    ]
+  },
+  {
+    "id": "EVAL-002",
+    "symptom": "Chilled water pump keeps tripping on overload after about ten minutes, bearing is noisy and the shaft feels stiff to turn by hand",
+    "equipment_id": "CHWP-01",
+    "expected_cause": "Pump motor overload trip caused by bearing wear and mechanical binding of the pump shaft",
+    "expected_keywords": [
+      "bearing wear",
+      "mechanical binding"
+    ],
+    "expected_citations": [
+      "MAN-1.1",
+      "ALM-001"
+    ]
+  },
+  {
+    "id": "EVAL-003",
+    "symptom": "CHWP-01 makes a gravel-like rattling noise, suction pressure is low and discharge pressure is fluctuating",
+    "equipment_id": "CHWP-01",
+    "expected_cause": "Pump cavitation from low suction pressure due to a clogged suction strainer",
+    "expected_keywords": [
+      "cavitation",
+      "clogged suction strainer"
+    ],
+    "expected_citations": [
+      "MAN-1.2",
+      "ALM-002"
+    ]
+  },
+  {
+    "id": "EVAL-004",
+    "symptom": "Chilled water pump is noisy like pumping stones, flow is unstable and suction pressure dropped below 180 kPa",
+    "equipment_id": "CHWP-01",
+    "expected_cause": "Pump cavitation from low suction pressure due to a clogged suction strainer",
+    "expected_keywords": [
+      "cavitation",
+      "clogged suction strainer"
+    ],
+    "expected_citations": [
+      "MAN-1.2",
+      "ALM-002"
+    ]
+  },
+  {
+    "id": "EVAL-005",
+    "symptom": "Water pooling under CHWP-01, seal leak detector alarm active and steady dripping from the pump shaft area",
+    "equipment_id": null,
+    "expected_cause": "Mechanical seal failure causing chilled water leakage at the pump shaft seal",
+    "expected_keywords": [
+      "mechanical seal failure",
+      "shaft seal"
+    ],
+    "expected_citations": [
+      "MAN-1.3",
+      "ALM-003"
+    ]
+  },
+  {
+    "id": "EVAL-006",
+    "symptom": "Chilled water pump drip tray is full of water and the leak detector keeps alarming, wet streak below the shaft seal",
+    "equipment_id": "CHWP-01",
+    "expected_cause": "Mechanical seal failure causing chilled water leakage at the pump shaft seal",
+    "expected_keywords": [
+      "mechanical seal failure",
+      "shaft seal"
+    ],
+    "expected_citations": [
+      "MAN-1.3",
+      "ALM-003"
+    ]
+  },
+  {
+    "id": "EVAL-007",
+    "symptom": "CHWP-01 fails to start: start command is issued but the contactor does not pull in and motor current stays at zero",
+    "equipment_id": "CHWP-01",
+    "expected_cause": "Motor starter control circuit open due to a failed start relay contact, so the pump does not start",
+    "expected_keywords": [
+      "control circuit open",
+      "start relay"
+    ],
+    "expected_citations": [
+      "MAN-1.4",
+      "ALM-004"
+    ]
+  },
+  {
+    "id": "EVAL-008",
+    "symptom": "Chilled water pump does not start in auto or hand, run feedback stays off although the start output is on",
+    "equipment_id": "CHWP-01",
+    "expected_cause": "Motor starter control circuit open due to a failed start relay contact, so the pump does not start",
+    "expected_keywords": [
+      "control circuit open",
+      "start relay"
+    ],
+    "expected_citations": [
+      "MAN-1.4",
+      "ALM-004"
+    ]
+  },
+  {
+    "id": "EVAL-009",
+    "symptom": "CHWP-01 running at normal current but chilled water flow is low and pump differential pressure is abnormally high, check valve suspected",
+    "equipment_id": "CHWP-01",
+    "expected_cause": "Discharge check valve stuck partially closed, restricting flow and raising pump differential pressure",
+    "expected_keywords": [
+      "check valve stuck"
+    ],
+    "expected_citations": [
+      "MAN-1.5",
+      "ALM-005"
+    ]
+  },
+  {
+    "id": "EVAL-010",
+    "symptom": "Pump discharge pressure high, flow low, metallic clunk from the discharge check valve when the pump stops",
+    "equipment_id": null,
+    "expected_cause": "Discharge check valve stuck partially closed, restricting flow and raising pump differential pressure",
+    "expected_keywords": [
+      "check valve stuck"
+    ],
+    "expected_citations": [
+      "MAN-1.5",
+      "ALM-005"
+    ]
+  },
+  {
+    "id": "EVAL-011",
+    "symptom": "AHU-01 filter differential pressure alarm at 320 Pa and supply airflow to the floors is reduced",
+    "equipment_id": "AHU-01",
+    "expected_cause": "AHU filter clogged with dust, causing high filter differential pressure and reduced airflow",
+    "expected_keywords": [
+      "filter clogged"
+    ],
+    "expected_citations": [
+      "MAN-2.1",
+      "ALM-006"
+    ]
+  },
+  {
+    "id": "EVAL-012",
+    "symptom": "AHU filter DP keeps rising week by week, fan speed is at maximum but airflow is still low",
+    "equipment_id": "AHU-01",
+    "expected_cause": "AHU filter clogged with dust, causing high filter differential pressure and reduced airflow",
+    "expected_keywords": [
+      "filter clogged"
+    ],
+    "expected_citations": [
+      "MAN-2.1",
+      "ALM-006"
+    ]
+  },
+  {
+    "id": "EVAL-013",
+    "symptom": "AHU-01 discharge air temperature is 21 C in cooling mode, cooling coil valve command is 100 percent but position feedback stays at 0 percent",
+    "equipment_id": "AHU-01",
+    "expected_cause": "Chilled water cooling coil control valve stuck closed due to actuator failure, so supply air stays warm",
+    "expected_keywords": [
+      "control valve stuck closed",
+      "actuator failure"
+    ],
+    "expected_citations": [
+      "MAN-2.2",
+      "ALM-007"
+    ]
+  },
+  {
+    "id": "EVAL-014",
+    "symptom": "Supply air warm although chilled water is cold, coil control valve actuator does not move when command changes",
+    "equipment_id": "AHU-01",
+    "expected_cause": "Chilled water cooling coil control valve stuck closed due to actuator failure, so supply air stays warm",
+    "expected_keywords": [
+      "control valve stuck closed",
+      "actuator failure"
+    ],
+    "expected_citations": [
+      "MAN-2.2",
+      "ALM-007"
+    ]
+  },
+  {
+    "id": "EVAL-015",
+    "symptom": "AHU-01 discharge air temperature reads 12 C but a handheld thermometer in the duct shows 16 C, zones are warm",
+    "equipment_id": null,
+    "expected_cause": "Discharge air temperature sensor drift reading lower than actual, causing insufficient cooling",
+    "expected_keywords": [
+      "temperature sensor drift"
+    ],
+    "expected_citations": [
+      "MAN-2.3",
+      "ALM-008"
+    ]
+  },
+  {
+    "id": "EVAL-016",
+    "symptom": "Supply air temperature sensor seems offset by about 4 degrees compared with a calibrated probe, cooling is insufficient",
+    "equipment_id": "AHU-01",
+    "expected_cause": "Discharge air temperature sensor drift reading lower than actual, causing insufficient cooling",
+    "expected_keywords": [
+      "temperature sensor drift"
+    ],
+    "expected_citations": [
+      "MAN-2.3",
+      "ALM-008"
+    ]
+  },
+  {
+    "id": "EVAL-017",
+    "symptom": "AHU-01 duct static pressure reads near zero while the fan runs at full speed and fan speed is hunting up and down",
+    "equipment_id": "AHU-01",
+    "expected_cause": "Duct static pressure sensing tube disconnected, causing false low pressure reading and fan speed hunting",
+    "expected_keywords": [
+      "sensing tube disconnected"
+    ],
+    "expected_citations": [
+      "MAN-2.4",
+      "ALM-009"
+    ]
+  },
+  {
+    "id": "EVAL-018",
+    "symptom": "Duct pressure transmitter shows 20 Pa but VAV dampers are noisy from over-pressure, sensing tube may be off",
+    "equipment_id": "AHU-01",
+    "expected_cause": "Duct static pressure sensing tube disconnected, causing false low pressure reading and fan speed hunting",
+    "expected_keywords": [
+      "sensing tube disconnected"
+    ],
+    "expected_citations": [
+      "MAN-2.4",
+      "ALM-009"
+    ]
+  },
+  {
+    "id": "EVAL-019",
+    "symptom": "AHU-01 freeze stat tripped and supply fan stopped, outdoor air is 2 C and the outdoor air damper was wide open",
+    "equipment_id": "AHU-01",
+    "expected_cause": "Freeze protection thermostat tripped due to low coil temperature from excessive cold outdoor air intake",
+    "expected_keywords": [
+      "freeze protection thermostat"
+    ],
+    "expected_citations": [
+      "MAN-2.5",
+      "ALM-010"
+    ]
+  },
+  {
+    "id": "EVAL-020",
+    "symptom": "Freeze protection alarm on AHU, fan will not restart until manual reset, coil face feels near freezing",
+    "equipment_id": null,
+    "expected_cause": "Freeze protection thermostat tripped due to low coil temperature from excessive cold outdoor air intake",
+    "expected_keywords": [
+      "freeze protection thermostat"
+    ],
+    "expected_citations": [
+      "MAN-2.5",
+      "ALM-010"
+    ]
+  },
+  {
+    "id": "EVAL-021",
+    "symptom": "CT-01 fan vibration alarm at 9 mm/s, whole tower casing shakes and vibration switch keeps tripping the fan",
+    "equipment_id": "CT-01",
+    "expected_cause": "Cooling tower fan blade imbalance and loose hub bolts causing high vibration",
+    "expected_keywords": [
+      "blade imbalance",
+      "high vibration"
+    ],
+    "expected_citations": [
+      "MAN-3.1",
+      "ALM-012"
+    ]
+  },
+  {
+    "id": "EVAL-022",
+    "symptom": "Cooling tower fan vibration has doubled in a week, uneven deposits visible on the fan blades",
+    "equipment_id": "CT-01",
+    "expected_cause": "Cooling tower fan blade imbalance and loose hub bolts causing high vibration",
+    "expected_keywords": [
+      "blade imbalance",
+      "high vibration"
+    ],
+    "expected_citations": [
+      "MAN-3.1",
+      "ALM-012"
+    ]
+  },
+  {
+    "id": "EVAL-023",
+    "symptom": "CT-01 basin low water level alarm at 32 percent, make-up valve output is on but level keeps falling",
+    "equipment_id": "CT-01",
+    "expected_cause": "Cooling tower basin low water level due to a stuck make-up float valve",
+    "expected_keywords": [
+      "basin low water level",
+      "float valve"
+    ],
+    "expected_citations": [
+      "MAN-3.2",
+      "ALM-013"
+    ]
+  },
+  {
+    "id": "EVAL-024",
+    "symptom": "Cooling tower basin nearly empty, condenser pump sucking air, float ball seems stuck in the raised position",
+    "equipment_id": "CT-01",
+    "expected_cause": "Cooling tower basin low water level due to a stuck make-up float valve",
+    "expected_keywords": [
+      "basin low water level",
+      "float valve"
+    ],
+    "expected_citations": [
+      "MAN-3.2",
+      "ALM-013"
+    ]
+  },
+  {
+    "id": "EVAL-025",
+    "symptom": "CT-01 condenser water supply temperature is 35 C at full fan speed, approach temperature keeps widening this season",
+    "equipment_id": null,
+    "expected_cause": "Cooling tower fill scaling and fouling reducing heat rejection, raising condenser water temperature",
+    "expected_keywords": [
+      "fill scaling",
+      "heat rejection"
+    ],
+    "expected_citations": [
+      "MAN-3.3",
+      "ALM-014"
+    ]
+  },
+  {
+    "id": "EVAL-026",
+    "symptom": "Cooling tower cannot hold condenser water setpoint although fan and pumps are healthy, fill looks white with scale",
+    "equipment_id": "CT-01",
+    "expected_cause": "Cooling tower fill scaling and fouling reducing heat rejection, raising condenser water temperature",
+    "expected_keywords": [
+      "fill scaling",
+      "heat rejection"
+    ],
+    "expected_citations": [
+      "MAN-3.3",
+      "ALM-014"
+    ]
+  },
+  {
+    "id": "EVAL-027",
+    "symptom": "VAV-3F-12 zone temperature is 27 C, damper command is 100 percent but damper feedback stays at 20 percent and airflow is low",
+    "equipment_id": "VAV-3F-12",
+    "expected_cause": "VAV damper actuator stuck with disconnected linkage, so the damper does not modulate",
+    "expected_keywords": [
+      "damper actuator stuck",
+      "disconnected linkage"
+    ],
+    "expected_citations": [
+      "MAN-4.1",
+      "ALM-015"
+    ]
+  },
+  {
+    "id": "EVAL-028",
+    "symptom": "Office zone served by VAV-3F-12 is stuffy and warm, damper shaft does not rotate when command changes",
+    "equipment_id": "VAV-3F-12",
+    "expected_cause": "VAV damper actuator stuck with disconnected linkage, so the damper does not modulate",
+    "expected_keywords": [
+      "damper actuator stuck",
+      "disconnected linkage"
+    ],
+    "expected_citations": [
+      "MAN-4.1",
+      "ALM-015"
+    ]
+  },
+  {
+    "id": "EVAL-029",
+    "symptom": "VAV-3F-12 airflow reads near zero although the damper is wide open and air is clearly blowing from the diffuser",
+    "equipment_id": "VAV-3F-12",
+    "expected_cause": "VAV airflow sensor flow ring blocked by dust, causing false low airflow reading",
+    "expected_keywords": [
+      "flow ring blocked",
+      "airflow sensor"
+    ],
+    "expected_citations": [
+      "MAN-4.2",
+      "ALM-016"
+    ]
+  },
+  {
+    "id": "EVAL-030",
+    "symptom": "VAV box airflow sensor stuck at a low reading, controller drives damper fully open and zone over-cools",
+    "equipment_id": null,
+    "expected_cause": "VAV airflow sensor flow ring blocked by dust, causing false low airflow reading",
+    "expected_keywords": [
+      "flow ring blocked",
+      "airflow sensor"
+    ],
+    "expected_citations": [
+      "MAN-4.2",
+      "ALM-016"
+    ]
+  },
+  {
+    "id": "EVAL-031",
+    "symptom": "AHU-01 temperature reading suddenly jumped to -40 C and stays there, sensor fault alarm active",
+    "equipment_id": "AHU-01",
+    "expected_cause": "Temperature RTD open circuit causing out-of-range reading of -40 degrees",
+    "expected_keywords": [
+      "RTD open circuit",
+      "out-of-range"
+    ],
+    "expected_citations": [
+      "MAN-5.1",
+      "ALM-017"
+    ]
+  },
+  {
+    "id": "EVAL-032",
+    "symptom": "Temperature sensor shows -40 degrees constantly while the duct air is clearly warm, wiring may be broken",
+    "equipment_id": "AHU-01",
+    "expected_cause": "Temperature RTD open circuit causing out-of-range reading of -40 degrees",
+    "expected_keywords": [
+      "RTD open circuit",
+      "out-of-range"
+    ],
+    "expected_citations": [
+      "MAN-5.1",
+      "ALM-017"
+    ]
+  },
+  {
+    "id": "EVAL-033",
+    "symptom": "Chilled water pressure reading is offset by about 60 kPa compared with a test gauge at the same tapping",
+    "equipment_id": "CHWP-01",
+    "expected_cause": "Chilled water pressure transmitter zero drift causing offset pressure readings",
+    "expected_keywords": [
+      "pressure transmitter zero drift"
+    ],
+    "expected_citations": [
+      "MAN-5.2",
+      "ALM-018"
+    ]
+  },
+  {
+    "id": "EVAL-034",
+    "symptom": "Pump discharge pressure transmitter reads 80 kPa even with the pump stopped and the line drained to atmosphere",
+    "equipment_id": "CHWP-01",
+    "expected_cause": "Chilled water pressure transmitter zero drift causing offset pressure readings",
+    "expected_keywords": [
+      "pressure transmitter zero drift"
+    ],
+    "expected_citations": [
+      "MAN-5.2",
+      "ALM-018"
+    ]
+  },
+  {
+    "id": "EVAL-035",
+    "symptom": "No-flow alarm on CHWP-01 although the pump is running and discharge pressure and current are normal",
+    "equipment_id": null,
+    "expected_cause": "Chilled water flow switch paddle stuck, reporting no flow while the pump is running",
+    "expected_keywords": [
+      "flow switch paddle stuck",
+      "no flow"
+    ],
+    "expected_citations": [
+      "MAN-5.3",
+      "ALM-019"
+    ]
+  },
+  {
+    "id": "EVAL-036",
+    "symptom": "Flow switch does not prove flow after pump start, chiller keeps tripping on flow interlock but water is clearly circulating",
+    "equipment_id": "CHWP-01",
+    "expected_cause": "Chilled water flow switch paddle stuck, reporting no flow while the pump is running",
+    "expected_keywords": [
+      "flow switch paddle stuck",
+      "no flow"
+    ],
+    "expected_citations": [
+      "MAN-5.3",
+      "ALM-019"
+    ]
+  },
+  {
+    "id": "EVAL-037",
+    "symptom": "AHU supply fan VFD trips on overcurrent during start-up acceleration, fault code OC1, runs fine if started slowly",
+    "equipment_id": "VFD-AHU-01",
+    "expected_cause": "VFD overcurrent trip during acceleration due to ramp time too short for the fan inertia",
+    "expected_keywords": [
+      "overcurrent trip",
+      "ramp time"
+    ],
+    "expected_citations": [
+      "MAN-6.1",
+      "ALM-020"
+    ]
+  },
+  {
+    "id": "EVAL-038",
+    "symptom": "VFD overcurrent fault every morning start, current spikes above 110 A while ramping to 45 Hz",
+    "equipment_id": "VFD-AHU-01",
+    "expected_cause": "VFD overcurrent trip during acceleration due to ramp time too short for the fan inertia",
+    "expected_keywords": [
+      "overcurrent trip",
+      "ramp time"
+    ],
+    "expected_citations": [
+      "MAN-6.1",
+      "ALM-020"
+    ]
+  },
+  {
+    "id": "EVAL-039",
+    "symptom": "VFD tripped on DC bus undervoltage at 14:32, lights flickered at the same time and other drives also faulted",
+    "equipment_id": "VFD-AHU-01",
+    "expected_cause": "VFD DC bus undervoltage trip caused by a mains voltage dip",
+    "expected_keywords": [
+      "DC bus undervoltage",
+      "voltage dip"
+    ],
+    "expected_citations": [
+      "MAN-6.2",
+      "ALM-021"
+    ]
+  },
+  {
+    "id": "EVAL-040",
+    "symptom": "AHU fan drive undervoltage fault after a brief power dip, DC bus voltage logged below 420 V",
+    "equipment_id": null,
+    "expected_cause": "VFD DC bus undervoltage trip caused by a mains voltage dip",
+    "expected_keywords": [
+      "DC bus undervoltage",
+      "voltage dip"
+    ],
+    "expected_citations": [
+      "MAN-6.2",
+      "ALM-021"
+    ]
+  },
+  {
+    "id": "EVAL-041",
+    "symptom": "VFD trips on heatsink overtemperature after two hours running, heatsink temperature above 92 C and cabinet is very hot",
+    "equipment_id": "VFD-AHU-01",
+    "expected_cause": "VFD heatsink overtemperature due to failed internal cooling fan and blocked ventilation",
+    "expected_keywords": [
+      "heatsink overtemperature",
+      "internal cooling fan"
+    ],
+    "expected_citations": [
+      "MAN-6.3",
+      "ALM-022"
+    ]
+  },
+  {
+    "id": "EVAL-042",
+    "symptom": "Drive overheating alarm, internal fan not spinning and air filters on the cabinet door are clogged with dust",
+    "equipment_id": "VFD-AHU-01",
+    "expected_cause": "VFD heatsink overtemperature due to failed internal cooling fan and blocked ventilation",
+    "expected_keywords": [
+      "heatsink overtemperature",
+      "internal cooling fan"
+    ],
+    "expected_citations": [
+      "MAN-6.3",
+      "ALM-022"
+    ]
+  },
+  {
+    "id": "EVAL-043",
+    "symptom": "Pump starter contactor is chattering loudly, auxiliary contact toggling rapidly and motor current flickering",
+    "equipment_id": "MCC-01",
+    "expected_cause": "Motor starter contactor chattering due to low control voltage from a degraded control transformer",
+    "expected_keywords": [
+      "contactor chattering",
+      "low control voltage"
+    ],
+    "expected_citations": [
+      "MAN-6.4",
+      "ALM-023"
+    ]
+  },
+  {
+    "id": "EVAL-044",
+    "symptom": "Contactor buzzing and repeatedly pulling in and dropping out, control voltage measured at only 17 VAC",
+    "equipment_id": "MCC-01",
+    "expected_cause": "Motor starter contactor chattering due to low control voltage from a degraded control transformer",
+    "expected_keywords": [
+      "contactor chattering",
+      "low control voltage"
+    ],
+    "expected_citations": [
+      "MAN-6.4",
+      "ALM-023"
+    ]
+  },
+  {
+    "id": "EVAL-045",
+    "symptom": "PLC analog input value has been frozen at exactly the same counts for three hours although the process is changing",
+    "equipment_id": null,
+    "expected_cause": "PLC analog input module channel failure causing a frozen sensor value",
+    "expected_keywords": [
+      "analog input module channel failure",
+      "frozen"
+    ],
+    "expected_citations": [
+      "MAN-7.1",
+      "ALM-024"
+    ]
+  },
+  {
+    "id": "EVAL-046",
+    "symptom": "Sensor reading on the PLC never changes by even one digit, other channels on the same module work normally",
+    "equipment_id": "PLC-01",
+    "expected_cause": "PLC analog input module channel failure causing a frozen sensor value",
+    "expected_keywords": [
+      "analog input module channel failure",
+      "frozen"
+    ],
+    "expected_citations": [
+      "MAN-7.1",
+      "ALM-024"
+    ]
+  },
+  {
+    "id": "EVAL-047",
+    "symptom": "PLC lost Modbus communication with the AHU VFD, comms health flag off and drive data frozen on the HMI",
+    "equipment_id": "PLC-01",
+    "expected_cause": "Modbus communication timeout between PLC and VFD due to a loose RS-485 terminal",
+    "expected_keywords": [
+      "Modbus communication timeout",
+      "RS-485"
+    ],
+    "expected_citations": [
+      "MAN-7.2",
+      "ALM-025"
+    ]
+  },
+  {
+    "id": "EVAL-048",
+    "symptom": "Intermittent Modbus timeout alarms to the VFD, worse when the cabinet door is opened or cables are touched",
+    "equipment_id": "PLC-01",
+    "expected_cause": "Modbus communication timeout between PLC and VFD due to a loose RS-485 terminal",
+    "expected_keywords": [
+      "Modbus communication timeout",
+      "RS-485"
+    ],
+    "expected_citations": [
+      "MAN-7.2",
+      "ALM-025"
+    ]
+  },
+  {
+    "id": "EVAL-049",
+    "symptom": "PLC digital input for pump run feedback flickers on and off many times per minute although the pump runs steadily",
+    "equipment_id": "PLC-01",
+    "expected_cause": "PLC digital input chattering from a loose terminal and oxidized contact",
+    "expected_keywords": [
+      "digital input chattering",
+      "loose terminal"
+    ],
+    "expected_citations": [
+      "MAN-7.3",
+      "ALM-026"
+    ]
+  },
+  {
+    "id": "EVAL-050",
+    "symptom": "Run status input chattering in the PLC event log, hundreds of transitions per hour, field contact itself is steady",
+    "equipment_id": null,
+    "expected_cause": "PLC digital input chattering from a loose terminal and oxidized contact",
+    "expected_keywords": [
+      "digital input chattering",
+      "loose terminal"
+    ],
+    "expected_citations": [
+      "MAN-7.3",
+      "ALM-026"
+    ]
+  }
+]

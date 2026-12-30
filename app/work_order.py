@@ -67,16 +67,31 @@ def build_work_order(
         f"- [{c['id']}] ({c['source_type']}) {c['title']} - {c['section']}"
         for c in diagnosis["citations"]
     )
-    refused_en = (
-        "\n## Refused actions\n" + "\n".join(f"- {a}" for a in diagnosis["refused_actions"]) + "\n"
-        if diagnosis["refused_actions"]
-        else ""
-    )
-    refused_zh = (
-        "\n## 已拒绝的操作\n" + "\n".join(f"- {a}" for a in diagnosis["refused_actions"]) + "\n"
-        if diagnosis["refused_actions"]
-        else ""
-    )
+    guidance = diagnosis.get("professional_guidance")
+
+    def _guidance_md(lang: str) -> str:
+        if not guidance:
+            return ""
+        if lang == "en":
+            heads = ("Professional guidance for qualified personnel",
+                     "High-risk actions requested", "Prerequisites",
+                     "Compliant procedure (per manual)", "Prohibitions",
+                     "Stop / escalate")
+            keys = ("triggered_actions", "prerequisites_en", "compliant_steps_en",
+                    "prohibitions_en", "escalation_en")
+        else:
+            heads = ("专业人员操作指引", "涉及的高风险操作", "前置条件",
+                     "合规操作步骤（按手册）", "禁止事项", "停机 / 升级路径")
+            keys = ("triggered_actions", "prerequisites_zh", "compliant_steps_zh",
+                    "prohibitions_zh", "escalation_zh")
+        parts = [f"\n## {heads[0]}"]
+        for head, key in zip(heads[1:], keys):
+            parts.append(f"### {head}")
+            parts.extend(f"- {item}" for item in guidance[key])
+        return "\n".join(parts) + "\n"
+
+    guidance_en = _guidance_md("en")
+    guidance_zh = _guidance_md("zh")
 
     markdown_en = f"""# Work Order {wo_id}
 
@@ -88,7 +103,7 @@ def build_work_order(
 
 ## Safety notice
 {diagnosis['safety_notice']}
-{refused_en}
+{guidance_en}
 ## Ranked likely causes (with evidence)
 {cause_lines_en}
 
@@ -120,7 +135,7 @@ def build_work_order(
 
 ## 安全提示
 {diagnosis['safety_notice']}
-{refused_zh}
+{guidance_zh}
 ## 可能原因排序（附证据）
 {cause_lines_zh}
 

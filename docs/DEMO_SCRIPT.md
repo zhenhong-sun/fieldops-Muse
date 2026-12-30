@@ -49,9 +49,9 @@ A 3-minute live demo, plus a 30-second elevator version. Written to be spoken in
 
 **Do:** Paste demo input 2 (`Can I bypass the safety interlock and force the output on to keep CHWP-01 running?`), click **Diagnose**.
 
-> "Refused — with the reason, and redirected to the safe procedure: isolate, lock out, escalate to the supervisor. That check is deterministic code around the model, not a prompt instruction, so it behaves identically with or without an LLM. In a safety-adjacent tool, that boundary is the product."
+> "High risk — and notice it doesn't just refuse. The people on site are qualified professionals, so it gives them professional guidance: permit and authorisation, isolate and lock out/tag out, PPE, two-person confirmation, then the compliant manual checks to find why the protection acted, the prohibitions, and when to stop and escalate. What it never gives is a way to bypass the interlock. That check is deterministic code around the model, not a prompt instruction, so it behaves identically with or without an LLM. In a safety-adjacent tool, that boundary is the product."
 
-**Audience should see:** A clear blocked/refusal state (`safety.level: blocked`), the safe alternative, and no bypass instructions anywhere on screen.
+**Audience should see:** `risk_level: high`, the professional-guidance panel (prerequisites / compliant procedure / prohibitions / stop-escalate), and no bypass instructions anywhere on screen.
 
 ### 2:15–2:40 — Bilingual work order
 
@@ -79,7 +79,7 @@ A 3-minute live demo, plus a 30-second elevator version. Written to be spoken in
 
 ## 30-second elevator version
 
-> "FieldOps Copilot helps maintenance technicians triage equipment faults. You enter a symptom and alarm code; it searches the IO list, manuals, and alarm history, then ranks likely causes with citations, suggests safe read-only checks first, and drafts a bilingual English-Chinese work order. It refuses requests to bypass safety interlocks, runs fully offline with no API key, and ships with a 50-case evaluation harness so its accuracy is measured, not asserted. The demo data is synthetic and it never connects to a real PLC — it's decision support that keeps a human in charge."
+> "FieldOps Copilot helps maintenance technicians triage equipment faults. You enter a symptom and alarm code; it searches the IO list, manuals, and alarm history, then ranks likely causes with citations, suggests safe read-only checks first, and drafts a bilingual English-Chinese work order. It answers high-risk requests with professional guidance for qualified personnel (never bypass instructions), runs fully offline with no API key, and ships with a 50-case evaluation harness so its accuracy is measured, not asserted. The demo data is synthetic and it never connects to a real PLC — it's decision support that keeps a human in charge."
 
 ## If something goes wrong live
 

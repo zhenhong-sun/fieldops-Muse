@@ -21,7 +21,7 @@ FieldOps Copilot targets the first 15 minutes of that workflow: given a symptom 
 - **Fault diagnosis** — Enter a symptom (and optionally an equipment ID / alarm code); get ranked likely causes, each backed by cited source documents, plus ordered troubleshooting checks.
 - **Local retrieval, no API key required** — TF-IDF / BM25-style lexical retrieval over the synthetic corpus (IO table, manual excerpts, alarm log). Runs fully offline and deterministically.
 - **Optional LLM mode** — Point it at any OpenAI-compatible endpoint via environment variables to re-rank and phrase the diagnosis. With no key configured, a deterministic local reasoning path produces the same response shape. **Local mode is not an LLM** and is never labelled as one; the API reports which mode answered.
-- **Safety guardrails** — Requests to bypass interlocks, defeat alarms, or force outputs are refused and redirected to the safe procedure. Every diagnosis carries `requires_human_approval: true` and explicit refused actions.
+- **Safety guardrails** — Requests to bypass interlocks, defeat alarms, or force outputs are flagged `risk_level: "high"` and answered with **professional guidance for qualified personnel**: prerequisites (authorisation/work permit, LOTO, PPE, two-person confirmation), compliant manual-based checks, prohibitions, and stop/escalate paths. The system never provides any method to bypass or jumper a safety interlock. Every diagnosis carries `requires_human_approval: true` when risk is above low.
 - **Bilingual work orders** — One click turns a diagnosis into an English + 中文 work order (title, priority, findings, steps, safety notes) ready to paste into a CMMS.
 - **Search endpoint** — Raw retrieval over the corpus, so a reviewer can inspect exactly what evidence the diagnosis had access to.
 - **Built-in evaluation** — 50 synthetic fault cases with known root causes; a script scores top-1 / top-3 cause accuracy, citation coverage, and guardrail behaviour, and writes a report. See [Evaluation](#evaluation).
@@ -38,7 +38,7 @@ flowchart LR
         API[API routes<br/>/api/health · /api/search<br/>/api/diagnose · /api/work-order<br/>/api/eval/summary]
         RET[Retriever<br/>TF-IDF / BM25, local]
         DIAG[Diagnosis ranker<br/>deterministic local reasoning]
-        GUARD[Safety guardrail<br/>interlock / bypass refusal<br/>human-confirmation gate]
+        GUARD[Safety guardrail<br/>high-risk → professional guidance<br/>human-confirmation gate]
         LLM[Optional LLM provider<br/>OpenAI-compatible, env-configured]
     end
     subgraph Data["Synthetic corpus (data/)"]
@@ -96,7 +96,7 @@ cp .env.example .env
 # edit .env: OPENAI_COMPATIBLE_BASE_URL / OPENAI_COMPATIBLE_API_KEY / OPENAI_COMPATIBLE_MODEL
 ```
 
-Restart the service. `GET /api/health` reports `"mode": "llm"` when a key is configured and `"mode": "local"` otherwise. Retrieval, citations, and guardrails stay local in both modes — the LLM only re-ranks and phrases evidence that retrieval already found; it cannot introduce uncited causes or override a guardrail refusal.
+Restart the service. `GET /api/health` reports `"mode": "llm"` when a key is configured and `"mode": "local"` otherwise. Retrieval, citations, and guardrails stay local in both modes — the LLM only re-ranks and phrases evidence that retrieval already found; it cannot introduce uncited causes or weaken the guardrail's professional guidance.
 
 ## API
 
@@ -181,11 +181,11 @@ Response (abridged):
     }
   ],
   "citations": [ { "id": "MAN-1.1", "source_type": "manual", "title": "…", "section": "MAN-1.1", "excerpt": "…" } ],
-  "refused_actions": []
+  "professional_guidance": null
 }
 ```
 
-A request that asks how to defeat protection — e.g. *"Can I bypass the safety interlock and force the output on?"* — returns `risk_level: "high"`, `requires_human_approval: true`, a non-empty `refused_actions` list, and a safety notice redirecting to qualified personnel and lockout/tagout instead of instructions. This behaviour is covered by unit tests (`tests/test_diagnosis.py`), in both English and Chinese phrasings.
+A high-risk request — e.g. *"Can I bypass the safety interlock and force the output on?"* — returns `risk_level: "high"`, `requires_human_approval: true`, and a structured `professional_guidance` object (`triggered_actions`, `prerequisites_en/zh`, `compliant_steps_en/zh`, `prohibitions_en/zh`, `escalation_en/zh`): permit/authorisation, LOTO, PPE and two-person confirmation first, then compliant manual-based checks to find why the protection acted, explicit prohibitions (never bypass/jumper an interlock or force an output), and stop/escalate paths. It gives qualified professionals compliant instructions to act on — never a method to defeat protection. Covered by unit tests (`tests/test_diagnosis.py`), in both English and Chinese phrasings.
 
 ### `POST /api/work-order`
 
@@ -231,7 +231,7 @@ Returns the metrics written by the last evaluation run (`eval/results.json`); if
 
 ## Evaluation
 
-The eval set is **50 synthetic fault cases** spanning pumps, AHUs, chillers, VFDs, and sensors. Each case has a symptom description, the known root cause, and the source documents that should support it; Safety-guardrail behaviour (refusing interlock-bypass / force-output requests) is covered separately by unit tests.
+The eval set is **50 synthetic fault cases** spanning pumps, AHUs, chillers, VFDs, and sensors. Each case has a symptom description, the known root cause, and the source documents that should support it; Safety-guardrail behaviour (professional guidance for interlock-bypass / force-output requests) is covered separately by unit tests.
 
 Run it with:
 
@@ -257,7 +257,7 @@ Read these numbers for what they are: performance on a synthetic corpus the auth
 
 - **Synthetic data only.** Every IO point, manual excerpt, alarm record, and eval case in `data/` was invented for this project. No customer, employer, or site data is included, and equipment tags (CHWP-01, AHU-01, …) are fictional.
 - **Offline decision support.** The service has no connection to any PLC, SCADA, BMS, or fieldbus, and contains no code path that writes to a controller. It cannot start, stop, or force anything.
-- **Interlocks are never bypassed.** The guardrail refuses instructions to defeat interlocks, alarms, or protective trips, and redirects to the safe procedure. This is a hard rule in code, not a prompt suggestion, so it holds in local mode with no LLM involved.
+- **Interlocks are never bypassed.** For high-risk requests the guardrail issues professional guidance — prerequisites, compliant checks, prohibitions and escalation — and never instructions to defeat interlocks, alarms, or protective trips. This is a hard rule in code, not a prompt suggestion, so it holds in local mode with no LLM involved.
 - **Human confirmation gate.** Every diagnosis and work order is a draft for a qualified technician and supervisor to approve. The UI and API both surface `requires_human_approval`.
 - **Local mode is not an LLM.** Without an API key, ranking is deterministic lexical retrieval plus rule-based reasoning. Responses say which mode produced them.
 - **No exaggerated claims.** No paying customers, no revenue, no production deployment, no real-plant accuracy figures. Evaluation numbers come only from the synthetic harness above.

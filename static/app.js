@@ -23,8 +23,8 @@ const els = {
   resultsBody: $("results-body"),
   summary: $("summary"),
   approvalBanner: $("approval-banner"),
-  refusedBox: $("refused-box"),
-  refusedList: $("refused-list"),
+  guidanceBox: $("guidance-box"),
+  guidanceBody: $("guidance-body"),
   safetyBox: $("safety-box"),
   safetyNotice: $("safety-notice"),
   causes: $("causes"),
@@ -270,7 +270,7 @@ function renderCause(cause, index) {
 }
 
 /* The assigned contract is the primary shape; a few documented aliases
-   (ranked_causes, safety{...}, blocked_actions) are accepted as fallbacks
+   (ranked_causes, safety{...}) are accepted as fallbacks
    so the UI survives either backend naming. */
 function normalizeDiagnosis(data) {
   const safety = data.safety && typeof data.safety === "object" ? data.safety : {};
@@ -281,7 +281,7 @@ function normalizeDiagnosis(data) {
     requires_human_approval:
       data.requires_human_approval ?? safety.requires_human_confirmation ?? data.requires_human_confirmation,
     safety_notice: data.safety_notice || warnings.join(" "),
-    refused_actions: data.refused_actions || safety.blocked_actions || data.blocked_actions,
+    professional_guidance: data.professional_guidance || safety.professional_guidance || null,
     causes: data.causes || data.ranked_causes,
     citations: data.citations,
   };
@@ -302,9 +302,27 @@ function renderDiagnosis(raw) {
 
   show(els.approvalBanner, Boolean(data.requires_human_approval));
 
-  const refused = Array.isArray(data.refused_actions) ? data.refused_actions.filter(Boolean) : [];
-  els.refusedList.replaceChildren(...refused.map((item) => el("li", null, item)));
-  show(els.refusedBox, refused.length > 0);
+  const guidance = data.professional_guidance;
+  if (guidance) {
+    const sections = [
+      ["High-risk actions requested", guidance.triggered_actions],
+      ["Prerequisites", guidance.prerequisites_en],
+      ["Compliant procedure (per manual)", guidance.compliant_steps_en],
+      ["Prohibitions", guidance.prohibitions_en],
+      ["Stop / escalate", guidance.escalation_en],
+    ];
+    const nodes = [];
+    for (const [head, items] of sections) {
+      const list = (Array.isArray(items) ? items : []).filter(Boolean);
+      if (!list.length) continue;
+      nodes.push(el("h4", null, head));
+      const ul = el("ul");
+      list.forEach((item) => ul.appendChild(el("li", null, item)));
+      nodes.push(ul);
+    }
+    els.guidanceBody.replaceChildren(...nodes);
+  }
+  show(els.guidanceBox, Boolean(guidance));
 
   els.safetyNotice.textContent = data.safety_notice || "";
   show(els.safetyBox, Boolean(data.safety_notice));

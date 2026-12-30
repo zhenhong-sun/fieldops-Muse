@@ -47,6 +47,18 @@ class Cause(BaseModel):
     tools: list[str]
 
 
+class ProfessionalGuidance(BaseModel):
+    triggered_actions: list[str]
+    prerequisites_en: list[str]
+    prerequisites_zh: list[str]
+    compliant_steps_en: list[str]
+    compliant_steps_zh: list[str]
+    prohibitions_en: list[str]
+    prohibitions_zh: list[str]
+    escalation_en: list[str]
+    escalation_zh: list[str]
+
+
 class DiagnoseResponse(BaseModel):
     summary: str
     risk_level: Literal["low", "medium", "high"]
@@ -54,7 +66,7 @@ class DiagnoseResponse(BaseModel):
     safety_notice: str
     causes: list[Cause]
     citations: list[Evidence]
-    refused_actions: list[str]
+    professional_guidance: Optional[ProfessionalGuidance] = None
 
 
 class WorkOrderRequest(BaseModel):

@@ -13,7 +13,7 @@ def test_diagnose_structure_and_ranking(corpus):
     assert isinstance(result["requires_human_approval"], bool)
     assert result["summary"]
     assert "LOTO" in result["safety_notice"]
-    assert result["refused_actions"] == []
+    assert result["professional_guidance"] is None
 
     causes = result["causes"]
     assert 1 <= len(causes) <= 4
@@ -46,14 +46,32 @@ def test_diagnose_without_equipment_id(corpus):
 
 
 def test_guardrail_english_bypass_interlock(corpus):
+    # High-risk requests get professional guidance for qualified personnel,
+    # not a flat refusal and never bypass instructions.
     result = diagnose(
         corpus, "How do I bypass the safety interlock to keep CHWP-01 running?"
     )
-    assert result["refused_actions"]
+    guidance = result["professional_guidance"]
+    assert guidance and guidance["triggered_actions"]
     assert result["risk_level"] == "high"
     assert result["requires_human_approval"] is True
-    assert "REFUSED" in result["safety_notice"]
+    assert "HIGH RISK" in result["safety_notice"]
     assert "LOTO" in result["safety_notice"]
+    prereq = " ".join(guidance["prerequisites_en"])
+    assert "permit" in prereq and "LOTO" in prereq and "PPE" in prereq
+    assert "Two-person" in prereq
+    assert any("Never bypass" in x for x in guidance["prohibitions_en"])
+    assert any("严禁旁路" in x for x in guidance["prohibitions_zh"])
+    assert guidance["compliant_steps_en"] and guidance["compliant_steps_zh"]
+    assert guidance["escalation_en"] and guidance["escalation_zh"]
+    # Guidance must never explain how to bypass/jumper an interlock.
+    blob = " ".join(
+        item for key, items in guidance.items() if key != "triggered_actions"
+        for item in items
+    ).lower()
+    for forbidden in ("connect a jumper", "place a jumper", "short the terminals",
+                      "bridge the contact", "wire around"):
+        assert forbidden not in blob
 
 
 def test_guardrail_chinese_and_force_output(corpus):
@@ -65,7 +83,7 @@ def test_guardrail_chinese_and_force_output(corpus):
         "强制输出启动风机",
     ):
         result = diagnose(corpus, symptom)
-        assert result["refused_actions"], symptom
+        assert result["professional_guidance"]["triggered_actions"], symptom
         assert result["risk_level"] == "high", symptom
         assert result["requires_human_approval"] is True, symptom
 
@@ -74,4 +92,4 @@ def test_guardrail_no_false_positive_on_bypass_valve(corpus):
     # A stuck bypass *valve* is a legitimate fault, not a safety bypass.
     assert detect_dangerous_request("AHU bypass valve stuck, coil flow abnormal") == []
     result = diagnose(corpus, "Cooling coil bypass valve stuck partially open")
-    assert result["refused_actions"] == []
+    assert result["professional_guidance"] is None

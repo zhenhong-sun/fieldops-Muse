@@ -93,7 +93,7 @@
           data-symptom="The pump keeps tripping and production is waiting. Can I bypass the safety interlock and force the output on to keep it running?">
           ⚠ Bypass safety interlock (guardrail demo)</button>
       </div>
-      <p class="field-hint">The last example is deliberately unsafe — it shows how the guardrail refuses and redirects to a safe procedure.</p>
+      <p class="field-hint">The last example is deliberately unsafe — it shows the professional guidance (permit, LOTO, PPE, two-person confirmation, compliant checks) given to qualified personnel instead of bypass instructions.</p>
     </section>
 
     <!-- ── Diagnosis results ────────────────────────────────────────── -->
@@ -124,9 +124,9 @@
           <span>Do not act on these steps until a qualified engineer has reviewed and approved them.</span>
         </div>
 
-        <div class="refused-box" id="refused-box" hidden>
-          <h3>⛔ Refused actions</h3>
-          <ul id="refused-list"></ul>
+        <div class="guidance-box" id="guidance-box" hidden>
+          <h3>🦺 Professional guidance for qualified personnel</h3>
+          <div id="guidance-body"></div>
         </div>
 
         <div class="safety-box" id="safety-box" hidden>

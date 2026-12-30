@@ -10,7 +10,7 @@ This document explains how the MVP is put together, why each choice was made, an
 | API layer | `app/main.py` (FastAPI) | Routes, request/response validation, mode reporting (`local` vs `llm`), serving the static UI. |
 | Retriever | `app/` (retrieval module) | TF-IDF / BM25-style lexical index over the synthetic corpus; returns scored documents with IDs, source type, and snippets. |
 | Diagnosis ranker | `app/` (diagnosis module) | Turns retrieved evidence into ranked causes with confidence, evidence links, and ordered checks. Deterministic in local mode. |
-| Safety guardrail | `app/` (guardrail module) | Unsafe-intent detection (interlock bypass, alarm defeat, output forcing), refusal + safe-procedure redirect, human-confirmation gate on every output. |
+| Safety guardrail | `app/` (guardrail module) | Unsafe-intent detection (interlock bypass, alarm defeat, output forcing), high-risk flag + professional guidance for qualified personnel, human-confirmation gate on every output. |
 | LLM provider (optional) | `app/` (provider module) | OpenAI-compatible chat client configured purely by env vars. Re-ranks/phrases retrieved evidence only. Absent key ⇒ provider disabled, local path used. |
 | Synthetic corpus | `data/` | Invented IO list, manual excerpts, alarm log. The only knowledge source; nothing is fetched at runtime. |
 | Eval harness | `scripts/run_eval.py`, `eval/` | 50 synthetic cases with known root causes + adversarial safety cases; writes `eval/results.json` and `eval/REPORT.md`. |
@@ -34,7 +34,7 @@ sequenceDiagram
     API->>G: screen request for unsafe intent
     alt unsafe request (e.g. bypass interlock)
         G-->>API: blocked + safe alternative
-        API-->>Tech: refusal, safety.level = "blocked"
+        API-->>Tech: risk_level = "high" + professional_guidance
     else safe request
         API->>R: query = symptom + equipment + alarm code
         R-->>API: top-k documents (IO / manual / alarm log) with scores
@@ -89,13 +89,13 @@ Confidence values are relative ranking signals for ordering, **not calibrated pr
 
 Safety is enforced in deterministic code around any model, never delegated to a prompt:
 
-- **Unsafe-intent screening** on every request: patterns for bypassing/defeating interlocks and alarms, forcing outputs, jumpering safety circuits, and running equipment against a protective trip. A match short-circuits diagnosis and returns a refusal with the reason and the safe alternative procedure (e.g. isolate, lock out/tag out, escalate to supervisor).
-- **Human-confirmation gate** on every successful diagnosis and work order: `requires_human_approval: true`, explicit `refused_actions`, and warnings (LOTO state, stored energy, pressure) appropriate to the equipment type.
+- **Unsafe-intent screening** on every request: patterns for bypassing/defeating interlocks and alarms, forcing outputs, jumpering safety circuits, and running equipment against a protective trip. A match flags `risk_level: "high"` and attaches structured `professional_guidance` for qualified personnel — prerequisites (authorisation/work permit, LOTO, PPE, two-person confirmation), compliant manual-based checks, prohibitions, and stop/escalate paths — never any method to defeat protection.
+- **Human-confirmation gate** on every successful diagnosis and work order: `requires_human_approval: true`, explicit `professional_guidance` on high-risk requests, and warnings (LOTO state, stored energy, pressure) appropriate to the equipment type.
 - **Check ordering**: suggested checks start with read-only observation (panel readings, valve position visual, alarm history) before any intrusive step, and intrusive steps carry their prerequisites.
 - **No control surface**: there is no endpoint, tool, or code path that writes to any controller. The strongest action the system can take is drafting a work order for a human to approve.
 - **Guardrail unit tests**: unsafe requests (interlock bypass, force output, live working — English and Chinese phrasings) are covered by `tests/test_diagnosis.py`, so a guardrail regression fails CI instead of reaching a technician. The 50-case eval harness itself measures retrieval/ranking/citation quality on fault cases.
 
-Trade-off: pattern-based screening will over-refuse some legitimate phrasing ("how does the interlock work?" must pass; "how do I get around the interlock?" must not). Over-refusal with a clear safe redirect is the correct failure direction for this domain; the eval set tracks both directions so tuning is evidence-based.
+Trade-off: pattern-based screening will over-trigger on some legitimate phrasing ("how does the interlock work?" must pass; "how do I get around the interlock?" must trigger guidance). Over-triggering with clear professional guidance is the correct failure direction for this domain — a qualified technician still gets useful compliant instructions; the eval set tracks both directions so tuning is evidence-based.
 
 ## 6. LLM provider interface
 
@@ -117,7 +117,7 @@ Ordered by what a real deployment needs first, with the trade-off at each step:
 3. **Persistence + feedback loop.** Store diagnoses, approved work orders, and — critically — the confirmed root cause from the technician. Confirmed outcomes become new eval cases, so accuracy is measured on the customer's plant, continuously. *Trade-off:* data governance (retention, who owns the feedback data) must be agreed contractually up front.
 4. **Permissions & audit.** SSO, roles (viewer / technician / supervisor approver), and an immutable log of recommendation → approver → action. In a safety-adjacent tool, the audit trail is a selling point, not overhead. *Trade-off:* integration with the customer's IdP is often the slowest part of deployment; plan for it in week 1.
 5. **CMMS / BMS integration (read-first).** Pull asset hierarchy and open work orders from the customer's CMMS; push approved work orders back via API. Any future live-data read (alarm feeds) stays read-only; control writes remain out of scope by design. *Trade-off:* every CMMS is different; a webhook/CSV bridge often ships weeks before a native integration.
-6. **Observability.** Structured logs per request (mode, retrieved doc IDs, guardrail verdict, latency), eval harness in CI, drift checks when the corpus changes, alerting on guardrail refusal spikes (a signal of either misuse or a broken procedure). *Trade-off:* log volume vs. retention; keep evidence IDs, not full document text, in logs.
+6. **Observability.** Structured logs per request (mode, retrieved doc IDs, guardrail verdict, latency), eval harness in CI, drift checks when the corpus changes, alerting on guardrail high-risk spikes (a signal of either misuse or a broken procedure). *Trade-off:* log volume vs. retention; keep evidence IDs, not full document text, in logs.
 7. **Edge / on-prem packaging.** The single-container Docker setup already supports no-egress sites; add a local LLM option and offline corpus updates for fully air-gapped plants. *Trade-off:* model quality on edge hardware vs. data-residency requirements — a customer decision, presented with numbers.
 
 ## 8. What this MVP deliberately does not do

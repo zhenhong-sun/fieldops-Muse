@@ -23,8 +23,8 @@ const els = {
   resultsBody: $("results-body"),
   summary: $("summary"),
   approvalBanner: $("approval-banner"),
-  refusedBox: $("refused-box"),
-  refusedList: $("refused-list"),
+  guidanceBox: $("guidance-box"),
+  guidanceBody: $("guidance-body"),
   safetyBox: $("safety-box"),
   safetyNotice: $("safety-notice"),
   causes: $("causes"),
@@ -86,14 +86,19 @@ const STRINGS = {
     exVav: "VAV damper not responding",
     exPressure: "Pressure sensor drift",
     exBypass: "⚠ Bypass safety interlock (guardrail demo)",
-    exHint: "The last example is deliberately unsafe — it shows how the guardrail refuses and redirects to a safe procedure.",
+    exHint: "The last example is a high-risk request — it shows the professional guidance (permit, LOTO, PPE, two-person confirmation, compliant checks) given to qualified personnel instead of bypass instructions.",
     diagnosis: "Diagnosis",
     noDiagnosis: "No diagnosis yet",
     noDiagnosisHint: "Enter a symptom or pick an example, then press <strong>Diagnose</strong>. Ranked causes, safety checks, and cited evidence will appear here.",
     searching: "Searching IO list, manuals, and alarm log…",
     approvalTitle: "Human approval required.",
     approvalHint: "Do not act on these steps until a qualified engineer has reviewed and approved them.",
-    refusedTitle: "⛔ Refused actions",
+    guidanceTitle: "🦺 Professional guidance for qualified personnel",
+    guidanceTriggered: "High-risk actions requested",
+    guidancePrereq: "Prerequisites",
+    guidanceSteps: "Compliant procedure (per manual)",
+    guidanceProhibited: "Prohibitions",
+    guidanceEscalation: "Stop / escalate",
     safetyTitle: "Safety notice",
     causesHeading: "Likely causes, ranked",
     causesEmpty: "No ranked causes were returned for this symptom. Add more detail (equipment tag, readings, recent changes) and try again.",
@@ -160,14 +165,19 @@ const STRINGS = {
     exVav: "VAV 风阀无响应",
     exPressure: "压力传感器漂移",
     exBypass: "⚠ 旁路安全联锁（护栏演示）",
-    exHint: "最后一个示例是故意的不安全请求——演示护栏如何拒绝并引导到安全流程。",
+    exHint: "最后一个示例是高风险请求——演示给合格专业人员的操作指引（许可、LOTO、PPE、双人确认、合规检查），而不是旁路联锁的方法。",
     diagnosis: "诊断结果",
     noDiagnosis: "尚未诊断",
     noDiagnosisHint: "输入症状或选一个示例，然后点<strong>开始诊断</strong>。原因排序、安全检查和引用证据会显示在这里。",
     searching: "正在检索 IO 点表、手册和报警日志…",
     approvalTitle: "需要人工批准。",
     approvalHint: "在合格工程师审核批准之前，不要执行以下步骤。",
-    refusedTitle: "⛔ 已拒绝的操作",
+    guidanceTitle: "🦺 专业人员操作指引",
+    guidanceTriggered: "涉及的高风险操作",
+    guidancePrereq: "前置条件",
+    guidanceSteps: "合规操作步骤（按手册）",
+    guidanceProhibited: "禁止事项",
+    guidanceEscalation: "停机 / 升级路径",
     safetyTitle: "安全提示",
     causesHeading: "可能原因（按可能性排序）",
     causesEmpty: "该症状没有返回原因排序。请补充更多细节（设备位号、读数、近期变更）后重试。",
@@ -452,8 +462,8 @@ function renderCause(cause, index) {
 }
 
 /* The assigned contract is the primary shape; a few documented aliases
-   (ranked_causes, safety{...}, blocked_actions) are accepted as fallbacks
-   so the UI survives either backend naming. */
+   (ranked_causes, safety{...}) are accepted as fallbacks so the UI
+   survives either backend naming. */
 function normalizeDiagnosis(data) {
   const safety = data.safety && typeof data.safety === "object" ? data.safety : {};
   const warnings = Array.isArray(safety.warnings) ? safety.warnings.filter(Boolean) : [];
@@ -467,7 +477,7 @@ function normalizeDiagnosis(data) {
     safety_notice: data.safety_notice || warnings.join(" "),
     safety_notice_en: data.safety_notice_en,
     safety_notice_zh: data.safety_notice_zh,
-    refused_actions: data.refused_actions || safety.blocked_actions || data.blocked_actions,
+    professional_guidance: data.professional_guidance || safety.professional_guidance || null,
     causes: data.causes || data.ranked_causes,
     citations: data.citations,
   };
@@ -493,15 +503,34 @@ function renderDiagnosis(raw) {
 
   show(els.approvalBanner, Boolean(data.requires_human_approval));
 
-  const refused = Array.isArray(data.refused_actions) ? data.refused_actions.filter(Boolean) : [];
+  const guidance = data.professional_guidance;
   /* Engine labels are bilingual "EN （中文）" — show the active language's part. */
-  const refusedLabel = (item) => {
+  const bilingualLabel = (item) => {
     const m = String(item).match(/^(.*?)\s*（(.*)）\s*$/);
     if (!m) return item;
     return lang === "zh" ? m[2] : m[1];
   };
-  els.refusedList.replaceChildren(...refused.map((item) => el("li", null, refusedLabel(item))));
-  show(els.refusedBox, refused.length > 0);
+  if (guidance) {
+    const suffix = lang === "zh" ? "_zh" : "_en";
+    const sections = [
+      ["guidanceTriggered", guidance.triggered_actions],
+      ["guidancePrereq", guidance["prerequisites" + suffix]],
+      ["guidanceSteps", guidance["compliant_steps" + suffix]],
+      ["guidanceProhibited", guidance["prohibitions" + suffix]],
+      ["guidanceEscalation", guidance["escalation" + suffix]],
+    ];
+    const nodes = [];
+    for (const [key, items] of sections) {
+      const list = (Array.isArray(items) ? items : []).filter(Boolean);
+      if (!list.length) continue;
+      nodes.push(el("h4", null, t(key)));
+      const ul = el("ul");
+      list.forEach((item) => ul.appendChild(el("li", null, bilingualLabel(item))));
+      nodes.push(ul);
+    }
+    els.guidanceBody.replaceChildren(...nodes);
+  }
+  show(els.guidanceBox, Boolean(guidance));
 
   els.safetyNotice.textContent =
     (lang === "zh" ? data.safety_notice_zh : data.safety_notice_en) || data.safety_notice || "";

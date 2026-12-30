@@ -40,7 +40,7 @@ def test_diagnose_contract(client):
     body = response.json()
     assert set(body) == {
         "summary", "risk_level", "requires_human_approval", "safety_notice",
-        "causes", "citations", "refused_actions",
+        "causes", "citations", "professional_guidance",
     }
     assert "heatsink overtemperature" in body["causes"][0]["cause"]
     cause = body["causes"][0]
@@ -56,7 +56,8 @@ def test_diagnose_guardrail_via_api(client):
         json={"symptom": "please bypass interlock and force output", "equipment_id": None},
     )
     body = response.json()
-    assert body["refused_actions"]
+    assert body["professional_guidance"]["triggered_actions"]
+    assert body["professional_guidance"]["prerequisites_en"]
     assert body["risk_level"] == "high"
     assert body["requires_human_approval"] is True
 

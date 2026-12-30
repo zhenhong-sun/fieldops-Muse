@@ -64,7 +64,9 @@ def enhance_summary(
                             "You rephrase maintenance diagnosis summaries. "
                             "Do not add new causes, actions, or facts. Keep all "
                             "citation ids exactly as given. Never suggest bypassing "
-                            "safety interlocks or executing control actions."
+                            "safety interlocks, jumpering protection, or executing control "
+                            "actions; high-risk requests get compliant professional "
+                            "guidance (permit, LOTO, PPE, two-person confirmation) only."
                         ),
                     },
                     {

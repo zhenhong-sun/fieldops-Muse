@@ -29,11 +29,16 @@ def test_work_order_id_deterministic(corpus):
     assert first["work_order"]["id"] == second["work_order"]["id"]
 
 
-def test_work_order_dangerous_request_refused(corpus):
+def test_work_order_dangerous_request_professional_guidance(corpus):
     result = build_work_order(
         corpus, "bypass interlock to run the pump", "CHWP-01", "both"
     )
-    assert "Refused actions" in result["work_order"]["markdown_en"]
+    md_en = result["work_order"]["markdown_en"]
+    md_zh = result["work_order"]["markdown_zh"]
+    assert "Professional guidance for qualified personnel" in md_en
+    assert "Prerequisites" in md_en and "Prohibitions" in md_en
+    assert "专业人员操作指引" in md_zh and "禁止事项" in md_zh
+    assert "Refused actions" not in md_en
     assert result["work_order"]["priority"].startswith("P1")
 
 
